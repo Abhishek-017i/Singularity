@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+
+# Local-only reference & planning folders
+Content/
+Zcontent/
+docs/
+Zdocs/
+
+# Data & Raw Downloads (keep raw data out of git)
+data/raw/
+*.parquet
+*.sqlite
+*.db
+
+# Jupyter / Notebooks
+.ipynb_checkpoints/
+
+# IDEs & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build / Test / Logs
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+*.exe
+actual.txt

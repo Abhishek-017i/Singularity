@@ -1,0 +1,7 @@
+# Each folder is mapped to its VALIDATOR (not the builder).
+
+/data/        @saxamkeshvani123456-maker
+/backtester/  @saxamkeshvani123456-maker
+/research/    @saxamkeshvani123456-maker
+/exchange/    @Abhishek-017i
+/bots/        @Abhishek-017i
