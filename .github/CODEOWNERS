@@ -1,0 +1,9 @@
+# Each folder is mapped to its VALIDATOR (not the builder).
+# Review assignments must evolve as team responsibilities change.
+
+/data/                    @saxamkeshvani123456-maker
+/backtester/              @saxamkeshvani123456-maker
+/research/                @Abhishek-017i
+/research/data_pipeline/  @Abhishek-017i
+/exchange/                @Abhishek-017i
+/bots/                    @Abhishek-017i
