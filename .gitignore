@@ -1,6 +1,31 @@
 .venv/
+venv/
+env/
 __pycache__/
-*.pyc
+*.py[cod]
 .env
+.env.*
+!.env.example
+!.env.sample
+credentials.json
+credentials.*.json
+secrets.json
+secrets.*.json
+*.pem
+*.key
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
 .vscode/
+
+# Downloaded market data and derived datasets; preserve directory placeholders.
+/research/data/raw/*
+!/research/data/raw/.gitkeep
+/research/data/processed/*
+!/research/data/processed/.gitkeep
+
+# Temporary files from interrupted universe exports.
+/research/config/.universe.csv.*.tmp

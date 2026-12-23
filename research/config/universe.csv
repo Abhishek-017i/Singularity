@@ -1,0 +1,61 @@
+ticker,yahoo_ticker,company_name,industry,market_cap_group,isin
+ADANIPORTS,ADANIPORTS.NS,Adani Ports and Special Economic Zone Ltd.,Services,large_cap,INE742F01042
+ASIANPAINT,ASIANPAINT.NS,Asian Paints Ltd.,Consumer Durables,large_cap,INE021A01026
+BHARTIARTL,BHARTIARTL.NS,Bharti Airtel Ltd.,Telecommunication,large_cap,INE397D01024
+DLF,DLF.NS,DLF Ltd.,Realty,large_cap,INE271C01023
+EICHERMOT,EICHERMOT.NS,Eicher Motors Ltd.,Automobile and Auto Components,large_cap,INE066A01021
+ETERNAL,ETERNAL.NS,Eternal Ltd.,Consumer Services,large_cap,INE758T01015
+GAIL,GAIL.NS,GAIL (India) Ltd.,Oil Gas & Consumable Fuels,large_cap,INE129A01019
+GRASIM,GRASIM.NS,Grasim Industries Ltd.,Construction Materials,large_cap,INE047A01021
+HDFCAMC,HDFCAMC.NS,HDFC Asset Management Company Ltd.,Financial Services,large_cap,INE127D01025
+HINDALCO,HINDALCO.NS,Hindalco Industries Ltd.,Metals & Mining,large_cap,INE038A01020
+INFY,INFY.NS,Infosys Ltd.,Information Technology,large_cap,INE009A01021
+ITC,ITC.NS,ITC Ltd.,Fast Moving Consumer Goods,large_cap,INE154A01025
+LT,LT.NS,Larsen & Toubro Ltd.,Construction,large_cap,INE018A01030
+LTM,LTM.NS,LTM Ltd.,Information Technology,large_cap,INE214T01019
+MAXHEALTH,MAXHEALTH.NS,Max Healthcare Institute Ltd.,Healthcare,large_cap,INE027H01010
+POLYCAB,POLYCAB.NS,Polycab India Ltd.,Capital Goods,large_cap,INE455K01017
+POWERGRID,POWERGRID.NS,Power Grid Corporation of India Ltd.,Power,large_cap,INE752E01010
+SOLARINDS,SOLARINDS.NS,Solar Industries India Ltd.,Chemicals,large_cap,INE343H01029
+TITAN,TITAN.NS,Titan Company Ltd.,Consumer Durables,large_cap,INE280A01028
+VBL,VBL.NS,Varun Beverages Ltd.,Fast Moving Consumer Goods,large_cap,INE200M01039
+ATGL,ATGL.NS,Adani Total Gas Ltd.,Oil Gas & Consumable Fuels,mid_cap,INE399L01023
+BERGEPAINT,BERGEPAINT.NS,Berger Paints India Ltd.,Consumer Durables,mid_cap,INE463A01038
+GODREJIND,GODREJIND.NS,Godrej Industries Ltd.,Diversified,mid_cap,INE233A01035
+INDUSTOWER,INDUSTOWER.NS,Indus Towers Ltd.,Telecommunication,mid_cap,INE121J01017
+JSWINFRA,JSWINFRA.NS,JSW Infrastructure Ltd.,Services,mid_cap,INE880J01026
+KEI,KEI.NS,KEI Industries Ltd.,Capital Goods,mid_cap,INE878B01027
+LAURUSLABS,LAURUSLABS.NS,Laurus Labs Ltd.,Healthcare,mid_cap,INE947Q01028
+MPHASIS,MPHASIS.NS,MphasiS Ltd.,Information Technology,mid_cap,INE356A01018
+NAM-INDIA,NAM-INDIA.NS,Nippon Life India Asset Management Ltd.,Financial Services,mid_cap,INE298J01013
+NH,NH.NS,Narayana Hrudayalaya Ltd.,Healthcare,mid_cap,INE410P01011
+NHPC,NHPC.NS,NHPC Ltd.,Power,mid_cap,INE848E01016
+NYKAA,NYKAA.NS,FSN E-Commerce Ventures Ltd.,Consumer Services,mid_cap,INE388Y01029
+PAGEIND,PAGEIND.NS,Page Industries Ltd.,Textiles,mid_cap,INE761H01022
+PRESTIGE,PRESTIGE.NS,Prestige Estates Projects Ltd.,Realty,mid_cap,INE811K01011
+RADICO,RADICO.NS,Radico Khaitan Ltd,Fast Moving Consumer Goods,mid_cap,INE944F01028
+RVNL,RVNL.NS,Rail Vikas Nigam Ltd.,Construction,mid_cap,INE415G01027
+SAIL,SAIL.NS,Steel Authority of India Ltd.,Metals & Mining,mid_cap,INE114A01011
+SHREECEM,SHREECEM.NS,Shree Cement Ltd.,Construction Materials,mid_cap,INE070A01015
+SRF,SRF.NS,SRF Ltd.,Chemicals,mid_cap,INE647A01010
+UNOMINDA,UNOMINDA.NS,UNO Minda Ltd.,Automobile and Auto Components,mid_cap,INE405E01023
+ACC,ACC.NS,ACC Ltd.,Construction Materials,small_cap,INE012A01025
+AFFLE,AFFLE.NS,Affle 3i Ltd.,Information Technology,small_cap,INE00WC01027
+AVANTIFEED,AVANTIFEED.NS,Avanti Feeds Ltd.,Fast Moving Consumer Goods,small_cap,INE871C01038
+CANHLIFE,CANHLIFE.NS,Canara HSBC Life Insurance Company Ltd.,Financial Services,small_cap,INE01TY01017
+GRANULES,GRANULES.NS,Granules India Ltd.,Healthcare,small_cap,INE101D01020
+IGIL,IGIL.NS,International Gemological Institute Ltd.,Services,small_cap,INE0Q9301021
+INDIAMART,INDIAMART.NS,Indiamart Intermesh Ltd.,Consumer Services,small_cap,INE933S01016
+JAINREC,JAINREC.NS,Jain Resource Recycling Ltd.,Metals & Mining,small_cap,INE0YD401026
+JUBLINGREA,JUBLINGREA.NS,Jubilant Ingrevia Ltd.,Chemicals,small_cap,INE0BY001018
+KAJARIACER,KAJARIACER.NS,Kajaria Ceramics Ltd.,Consumer Durables,small_cap,INE217B01036
+MGL,MGL.NS,Mahanagar Gas Ltd.,Oil Gas & Consumable Fuels,small_cap,INE002S01010
+NAVA,NAVA.NS,Nava Ltd.,Power,small_cap,INE725A01030
+PFOCUS,PFOCUS.NS,Prime Focus Ltd.,Media Entertainment & Publication,small_cap,INE367G01038
+RAILTEL,RAILTEL.NS,Railtel Corporation Of India Ltd.,Telecommunication,small_cap,INE0DD101019
+SIGNATURE,SIGNATURE.NS,Signatureglobal (India) Ltd.,Realty,small_cap,INE903U01023
+SUNTV,SUNTV.NS,Sun TV Network Ltd.,Media Entertainment & Publication,small_cap,INE424H01027
+SYRMA,SYRMA.NS,Syrma SGS Technology Ltd.,Capital Goods,small_cap,INE0DYJ01015
+TECHNOE,TECHNOE.NS,Techno Electric & Engineering Company Ltd.,Construction,small_cap,INE285K01026
+TENNIND,TENNIND.NS,Tenneco Clean Air India Ltd.,Automobile and Auto Components,small_cap,INE19RI01016
+TRIDENT,TRIDENT.NS,Trident Ltd.,Textiles,small_cap,INE064C01022
