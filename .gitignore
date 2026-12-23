@@ -8,15 +8,16 @@ venv/
 .venv/
 env/
 .env
+.env.*
+!.env.example
 
-# Local-only reference & planning folders
+# Local-only reference folders
 Content/
 Zcontent/
-docs/
-Zdocs/
 
 # Data & Raw Downloads (keep raw data out of git)
 data/raw/
+research/data/raw/
 *.parquet
 *.sqlite
 *.db

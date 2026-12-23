@@ -19,4 +19,4 @@ jobs:
           pip install pytest
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       - name: Run pytest
-        run: pytest || [ $? -eq 5 ]
+        run: python -m pytest -q

@@ -1,7 +1,8 @@
 # Each folder is mapped to its VALIDATOR (not the builder).
 
-/data/        @saxamkeshvani123456-maker
-/backtester/  @saxamkeshvani123456-maker
-/research/    @saxamkeshvani123456-maker
-/exchange/    @Abhishek-017i
-/bots/        @Abhishek-017i
+/data/                    @saxamkeshvani123456-maker
+/backtester/              @saxamkeshvani123456-maker
+/research/                @Abhishek-017i
+/research/data_pipeline/  @Abhishek-017i
+/exchange/                @Abhishek-017i
+/bots/                    @Abhishek-017i
