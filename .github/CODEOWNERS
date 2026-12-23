@@ -1,17 +1,9 @@
 # Each folder is mapped to its VALIDATOR (not the builder).
 # Review assignments must evolve as team responsibilities change.
 
-/data/        @saxamkeshvani123456-maker
-/backtester/  @saxamkeshvani123456-maker
-/research/    @saxamkeshvani123456-maker
-/exchange/    @Abhishek-017i
-/bots/        @Abhishek-017i
-
-# Saksham's stock universe implementation and governance corrections.
-# Specific overrides follow the general directory rules so they take precedence.
-/research/data_pipeline/universe.py   @Abhishek-017i
-/research/config/ind_nifty*list.csv   @Abhishek-017i
-/research/config/universe.csv         @Abhishek-017i
-/research/tests/test_universe.py      @Abhishek-017i
-/.github/                            @Abhishek-017i
-/tests/test_governance.py             @Abhishek-017i
+/data/                    @saxamkeshvani123456-maker
+/backtester/              @saxamkeshvani123456-maker
+/research/                @Abhishek-017i
+/research/data_pipeline/  @Abhishek-017i
+/exchange/                @Abhishek-017i
+/bots/                    @Abhishek-017i

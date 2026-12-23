@@ -4,7 +4,7 @@
 
 ## Week 0 — Repository Setup
 - [ ] Shared fork & collaborators active (`Abhishek`, `Saksham`, `Aryan`)
-- [ ] `main` ruleset active (PR + 1 approval + no force-push + merge commits only)
+- [ ] `main` ruleset active (PR + 1 approval + required passing CI status check `test` + no force-push + merge commits only)
 - [ ] `.gitignore` committed before any code/data
 - [ ] `.github/CODEOWNERS`, PR template, and CI workflow active
 - [ ] 1 merged PR per active member
@@ -13,3 +13,11 @@
 - [ ] **Lab 1 (`backtester/lab1/`):** Tests A–E + Bug E fix + own 5-day NSE stock check
 - [ ] **Lab 2 (`exchange/`):** `worksheet.csv`, `DESIGN.md`, 6 `tests/` + `my_test/`
 - [ ] **Data Pipeline (`data/`):** 50+ stocks, splits/bonuses adjusted, 1 worked by hand, 20 rows cross-checked vs Yahoo Finance, sanity checks logged
+
+---
+
+## Validation Record Format
+
+| Task ID | Builder | Independent Validator | Date | Commit SHA | Tests Performed | Results | Sign-off Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `0.5` | Abhishek | Saksham | YYYY-MM-DD | `<sha>` | `python -m pytest -q` | Pass | Pending |
