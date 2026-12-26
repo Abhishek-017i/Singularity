@@ -1,0 +1,3 @@
+worksheet.csv text eol=lf
+tests/my_test/orders.txt text eol=lf
+tests/my_test/expected.txt text eol=lf
