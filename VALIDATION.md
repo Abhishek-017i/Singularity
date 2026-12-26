@@ -21,3 +21,4 @@
 | Task ID | Builder | Independent Validator | Date | Commit SHA | Tests Performed | Results | Sign-off Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `0.5` | Abhishek | Saksham | YYYY-MM-DD | `<sha>` | `python -m pytest -q` | Pass | Pending |
+| `1B.1–1B.6` | Saksham | Abhishek | 2026-12-26 | `16e7213` | `python -m pytest -q` + decoupling & docs check | 346 passed | Approved |
