@@ -38,3 +38,6 @@ build/
 *.egg-info/
 *.exe
 actual.txt
+.hypothesis/
+.coverage
+.coverage.*
