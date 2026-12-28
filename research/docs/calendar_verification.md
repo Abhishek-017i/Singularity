@@ -49,9 +49,17 @@ Pinned Python 3.10-compatible versions in `requirements-dev.txt`: `hypothesis==6
 
 *Operational lesson for Phase 1C.2.4:* Legacy NSE archive paths returned `503` on `HEAD` requests. The production downloader must use `GET` with polite spacing, retries, and backoff.
 
+## Official Circular Amendment (Phase 1C.2.5.3)
+
+- **Bakri Id 2023 revision:** Download Ref `NSE/CMTR/57285`, Circular Ref `76/2023`, dated `2023-06-27`, superseding the relevant entry in `NSE/CMTR/54757`:
+  - `2023-06-28`: changed from `exchange_holiday` to `regular_trading` (confirmed by validated `GET` BhavCopy: `91,088` bytes, `2,425` rows, SHA-256 `d0ed857239f3e79e3bdb0f18f0c224846e69dea0119753c1fe4699beaef97fed`).
+  - `2023-06-29`: changed from `regular_trading` to `exchange_holiday` (Bakri Id; archive returned `HTTP 404`).
+  - Annual (`2023`: `246`) and five-year (`1,240`) session totals are unchanged.
+  - Reference sources: `https://geplcapital.com/fundamental-research/649a873a2dbe6.1687848762.CMTR57285.pdf` and `https://www.niftyindices.com/Press_Release/ind_prs27062023.pdf`.
+
 ## Yearly Historical Totals (`2021-01-01` – `2025-12-31`)
 
-No dates were reclassified. Totals remain: **1,826 total days** (`1,231` regular, `9` special, `517` weekend, `66` holiday, `3` exceptional, `0` unknown; **1,240 expected BhavCopy sessions**).
+Totals remain: **1,826 total days** (`1,231` regular, `9` special, `517` weekend, `66` holiday, `3` exceptional, `0` unknown; **1,240 expected BhavCopy sessions**). All 1,240 expected sessions now have validated local archives (`870` legacy, `370` UDiFF).
 
 ## Reproducible Verification Commands
 
