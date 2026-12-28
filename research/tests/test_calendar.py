@@ -256,6 +256,29 @@ def test_five_downloaded_samples_reconcile_cleanly():
         assert cal.reconcile_bhavcopy(d, d, {d: BhavCopyStatus.AVAILABLE}).ok
 
 
+def test_bakri_id_2023_revision_reconciled():
+    cal = _load_real_calendar()
+    assert cal.classify(date(2023, 6, 28)).classification is SessionType.REGULAR_TRADING
+    june_29 = cal.classify(date(2023, 6, 29))
+    assert june_29.classification is SessionType.EXCHANGE_HOLIDAY
+    assert june_29.circular_ref == "NSE/CMTR/57285 (76/2023)"
+    assert june_29.evidence_status == "verified_circular"
+    assert cal.previous_trading_session(date(2023, 6, 30)) == date(2023, 6, 28)
+    assert cal.next_trading_session(date(2023, 6, 28)) == date(2023, 6, 30)
+    rep = cal.reconcile_bhavcopy(
+        date(2023, 6, 28),
+        date(2023, 6, 29),
+        {
+            date(2023, 6, 28): BhavCopyStatus.AVAILABLE,
+            date(2023, 6, 29): BhavCopyStatus.HTTP_404,
+        },
+    )
+    assert rep.ok and rep.issues == ()
+    summary = cal.coverage_report()
+    assert summary[2023].expected_bhavcopy_count == 246
+    assert sum(s.expected_bhavcopy_count for s in summary.values()) == 1240
+
+
 # ---------------------------------------------------------------------------
 # Hardened validation & edge-case tests (Section D)
 # ---------------------------------------------------------------------------
