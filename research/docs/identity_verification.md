@@ -9,7 +9,7 @@
 - Phase 1C.4.3.2.1 SHA-256: `63b6f17fa18e53cf8380f92553089c1cab577c00e2bb78130e4e58f5fbb42018`
 - Phase 1C.4.3.3 SHA-256: `ac07dcc41fd494a14799900128fb15500ca171247ec660c0e477d3dd4dfaab1b`
 - Final (Phase 1C.4.3.3.1 / 1C.4.3.4) SHA-256: **`d4e14c7f4e591371bb0d53401c8cdad7432be8c4f877108c5d8b5910be63ca5f`**
-- Mode: offline only, zero network requests, no production 60-stock mapping JSON generated yet.
+- Mode: offline only, zero network requests, this earlier campaign predates the selected configuration.
 
 ## 2. Architecture & Semantic Guarantees
 
@@ -23,7 +23,7 @@
    - When `as_of` is supplied, future observations (`trading_date > as_of`) fail closed (`future_observation_after_as_of`), unavailable mappings are excluded before lookup, and transition-chain availability is checked on every non-initial ISIN.
    - Pass `strict_pit=False` explicitly for diagnostic `EVIDENCE_UNAVAILABLE` output (still never leaking `candidate_security_ids`).
 
-## 3. Verification Summary
+## 3. Earlier verification summary (Phase 1C.4.3.4)
 
 - **Identity test suites (`5` files)**: **`34 passed`** in `19.31s`.
 - **Independent oracle**: `research/tests/support/reference_identity.py` (stdlib-only, linear scan, zero imports from `research.data_pipeline`).
@@ -48,10 +48,20 @@
   - Uncovered: `192`, `650` (defensive unreachable guards), `351->349`, `410->404`, `712->742`, `722->721` (partial branch edges).
 - **Python 3.10 AST syntax check**: passed on all identity Python files.
 
-## 4. Remaining Limitations
+## 4. Historical identity checkpoint (1C.4.4.4)
 
-- `AFFLE` 65-session earlier-window discrepancy remains explicitly unresolved.
-- No verified production 60-stock mapping JSON exists yet; official NSE circular/corporate-action evidence acquisition is pending (Phase 1C.4.4).
-- Current-universe survivorship and selection bias apply to 2021–2025 backtesting.
-- Actual Python 3.10 runtime verification remains pending CI (local environment is Python 3.14.4).
-- Independent teammate validation remains pending.
+The JSON loader now parses explicit transitions before the continuity checks.
+The earlier coverage and mutation measurements above apply to their dated
+engine versions. The accepted configuration includes 60 slots, 57 approved
+retrospective histories, 56 complete strict PIT histories over observed EQ
+spans and one partial PIT history (ATGL). AFFLE, NAVA and VBL remain isolated.
+Event notices establish splits. Four exact ISIN links still require proof.
+
+The final 493 BE-only sessions include AFFLE's reconciled 65 and JUBLINGREA's
+10 earlier observations. See the [evidence ledger](historical_identity_evidence_report.md)
+for primary URLs, digests and local reproduction. The day-end proxy and current
+universe leave intraday availability, survivorship and selection bias unresolved.
+Identity lookup alone cannot establish a fully point-in-time backtest.
+
+Python 3.10 grammar checks are separate from pending Python 3.10 runtime
+verification. Independent teammate validation remains pending.
