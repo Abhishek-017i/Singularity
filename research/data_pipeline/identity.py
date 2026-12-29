@@ -476,7 +476,42 @@ class IdentityRegistry:
                 )
             except (KeyError, TypeError, ValueError) as exc:
                 raise ValueError(f"invalid mapping[{idx}]: {exc}") from exc
-        return cls(parsed)
+
+        raw_transitions = payload.get("transitions", [])
+        if type(raw_transitions) is not list:
+            raise ValueError("'transitions' must be a list")
+        parsed_transitions: list[IdentityTransition] = []
+        for idx, item in enumerate(raw_transitions):
+            if type(item) is not dict:
+                raise ValueError(f"transition[{idx}] must be an object")
+            try:
+                raw_refs = item.get("evidence_refs", [])
+                if type(raw_refs) is not list:
+                    raise ValueError("evidence_refs must be a list")
+                refs = tuple(
+                    EvidenceRef(
+                        source_id=r["source_id"],
+                        description=r["description"],
+                        source_type=r.get("source_type", "synthetic"),
+                        url=r.get("url"),
+                    )
+                    for r in raw_refs
+                )
+                parsed_transitions.append(
+                    IdentityTransition(
+                        security_id=item["security_id"],
+                        predecessor_isin=item["predecessor_isin"],
+                        successor_isin=item["successor_isin"],
+                        effective_date=_parse_strict_date(item.get("effective_date"), "effective_date"),  # type: ignore[arg-type]
+                        event_type=EventType(item["event_type"]),
+                        evidence_status=EvidenceStatus(item["evidence_status"]),
+                        evidence_refs=refs,
+                        availability_date=_parse_strict_date(item.get("availability_date"), "availability_date", allow_none=True),
+                    )
+                )
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"invalid transition[{idx}]: {exc}") from exc
+        return cls(parsed, transitions=parsed_transitions)
 
     @classmethod
     def from_json_file(cls, path: Path) -> "IdentityRegistry":

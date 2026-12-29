@@ -78,6 +78,9 @@ MUTATIONS: tuple[tuple[str, str, str, str], ...] = (
     # G. Determinism & verified-evidence rule
     ("D01", "Allow verified mapping without evidence_refs", 'if self.evidence_status is EvidenceStatus.VERIFIED and len(self.evidence_refs) == 0:\n            raise ValueError("verified identity mappings require at least one evidence_ref")', 'if False:\n            raise ValueError("verified identity mappings require at least one evidence_ref")'),
     ("D02", "Disable registry deterministic sorting", "ordered = tuple(\n            sorted(\n                mappings,\n                key=lambda m: (\n                    m.exchange,\n                    m.historical_symbol,\n                    m.historical_isin,\n                    m.trading_series,\n                    m.valid_from,\n                    m.valid_to or date.max,\n                    m.security_id,\n                    m.evidence_status.value,\n                ),\n            )\n        )", "ordered = tuple(mappings)"),
+    ("J01", "Ignore transitions container type check in JSON loader", "if type(raw_transitions) is not list:", "if False:"),
+    ("J02", "Drop transitions when returning from JSON loader", "return cls(parsed, transitions=parsed_transitions)", "return cls(parsed)"),
+    ("J03", "Ignore transition element dict check in JSON loader", 'if type(item) is not dict:\n                raise ValueError(f"transition[{idx}] must be an object")', 'if False:\n                raise ValueError(f"transition[{idx}] must be an object")'),
 )
 
 
@@ -89,7 +92,7 @@ def run_one(orig_src: str, mutant: tuple[str, str, str, str] | None = None, time
     mid = mutant[0] if mutant else "control"
     with tempfile.TemporaryDirectory(prefix="id-mut-") as td:
         root = Path(td)
-        for rel in ("research/data_pipeline", "research/tests"):
+        for rel in ("research/config", "research/data_pipeline", "research/tests"):
             shutil.copytree(
                 ROOT / rel,
                 root / rel,
@@ -119,6 +122,7 @@ def run_one(orig_src: str, mutant: tuple[str, str, str, str] | None = None, time
                 [
                     sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider",
                     "research/tests/test_identity.py",
+                    "research/tests/test_identity_config.py",
                     "research/tests/test_identity_advanced.py",
                     "research/tests/test_identity_exhaustive.py",
                     "research/tests/test_identity_differential.py",
