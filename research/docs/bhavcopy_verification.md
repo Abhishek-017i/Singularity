@@ -43,8 +43,16 @@ Remaining 9 missed statements / 13 partial branches are rare defensive paths (`2
 - `research/data_pipeline/trading_calendar.py` SHA-256: `d9eba63157db2bfbd713868e9133407e52f0de3038ede897fff545449bef8d0a` (unchanged)
 - Python 3.10 AST syntax check: **OK** on all 5 acquisition/test files. Actual Python 3.10 runtime pending CI.
 
+## Phase 1C.3.3.1 — `malformed_csv` Defect Closure
+
+- **Defect**: Unhandled `csv.Error` (e.g., field exceeding the default 131,072-byte `csv.field_size_limit`) escaped both `validate_archive()` and `BhavCopyAcquirer.acquire_dates()` without writing a `manifest.json` failure record.
+- **Fix**: Wrapped `reader.fieldnames` access and row iteration (`for row in reader:`) in `try ... except csv.Error as exc:` returning `ArchiveValidation(False, "malformed_csv", ...)`. Did **not** raise `csv.field_size_limit` or suppress unrelated exceptions.
+- **Regression tests** (`research/tests/test_bhavcopy.py`): `test_validate_archive_handles_malformed_csv_and_oversized_fields` (legacy & UDiFF: oversized data field, oversized header field, invalid UTF-8) and `test_acquirer_handles_oversized_csv_field_safely_and_resumes`.
+- **Updated mutation campaign**: Added `V05` (wrong code on header `csv.Error`) and `V06` (wrong code on row `csv.Error`) → **`34 / 34 KILLED`**, `0` survivors, `0` invalid, `0` timeouts, `0` infrastructure errors.
+- **Updated SHA-256**: `research/data_pipeline/bhavcopy.py` → `75f77c9ce740733fc0cca590d5bdcd2dd0847dd48e040a4ae3982a7a5e93ce4d`.
+
 ## Remaining Limitations
 
-- OS-managed `.writer.lock` provides local-filesystem process exclusion only (not distributed/NFS locking or power-loss durability).
-- Full 5-year live NSE backfill (`1,240` provisional expected sessions) has **not** been executed yet.
+- OS-managed `.writer.lock` provides local-filesystem process exclusion only (POSIX `fcntl.flock` path not yet runtime-tested on Linux/macOS; not distributed/NFS locking or power-loss durability).
+- Actual Python 3.10 runtime verification remains pending CI.
 - Independent human validation by `@Abhishek-017i` remains pending.
