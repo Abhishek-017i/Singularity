@@ -319,7 +319,10 @@ def validate_archive(
     if not lines:
         return ArchiveValidation(False, "empty_csv", "CSV contains no lines")
     reader = csv.DictReader(lines)
-    raw_fields = list(reader.fieldnames or [])
+    try:
+        raw_fields = list(reader.fieldnames or [])
+    except csv.Error as exc:
+        return ArchiveValidation(False, "malformed_csv", f"CSV header parsing failed: {exc}")
     # Legacy NSE CSVs carry a trailing comma producing a trailing empty header "".
     stripped_nonempty = [f.strip() for f in raw_fields if f and f.strip()]
     if len(stripped_nonempty) != len(set(stripped_nonempty)):
@@ -355,6 +358,8 @@ def validate_archive(
                     f"CSV {date_col}={parsed_dt} does not match requested date {target_date}",
                 )
             row_count += 1
+    except csv.Error as exc:
+        return ArchiveValidation(False, "malformed_csv", f"CSV parsing failed: {exc}")
     except ValueError as exc:
         return ArchiveValidation(False, "date_mismatch", f"Invalid {date_col} value: {exc}")
 

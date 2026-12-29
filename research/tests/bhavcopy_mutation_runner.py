@@ -56,6 +56,8 @@ MUTATIONS: tuple[tuple[str, str, str, str], ...] = (
     ("V02", "Ignore missing required columns", "if missing:", "if False:"),
     ("V03", "Ignore trading date mismatch", "if parsed_dt != target_date:", "if False:"),
     ("V04", "Ignore empty data rows", "if row_count == 0:", "if False:"),
+    ("V05", "Wrong malformed_csv code on header csv.Error", 'return ArchiveValidation(False, "malformed_csv", f"CSV header parsing failed: {exc}")', 'return ArchiveValidation(False, "schema_error", f"CSV header parsing failed: {exc}")'),
+    ("V06", "Wrong malformed_csv code on row csv.Error", 'return ArchiveValidation(False, "malformed_csv", f"CSV parsing failed: {exc}")', 'return ArchiveValidation(False, "date_mismatch", f"CSV parsing failed: {exc}")'),
     # Filesystem, manifest, concurrency, CLI
     ("F01", "Ignore Content-Length mismatch", "if not cl_text.isdigit() or int(cl_text) != len(body):", "if False:"),
     ("F02", "Ignore duplicate manifest JSON keys", "if key in result:", "if False:"),

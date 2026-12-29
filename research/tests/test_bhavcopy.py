@@ -211,3 +211,80 @@ def test_dry_run_makes_no_requests_and_writes_no_files(tmp_path: Path):
 def test_cli_rejects_reversed_range_and_unsupported_date(tmp_path: Path):
     assert bhavcopy_main(["--start", "2024-07-10", "--end", "2024-07-05", "--dry-run", "--raw-dir", str(tmp_path / "r")]) == 2
     assert bhavcopy_main(["--date", "2020-01-01", "--dry-run", "--raw-dir", str(tmp_path / "r")]) == 2
+
+
+def _make_stored_zip(member_name: str, csv_bytes: bytes) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_STORED) as zf:
+        zf.writestr(member_name, csv_bytes)
+    return buf.getvalue()
+
+
+@pytest.mark.parametrize("fmt,dt,hdr,row_tmpl", [
+    (
+        ArchiveFormat.LEGACY,
+        date(2024, 7, 5),
+        ",".join(LEGACY_REQUIRED_COLUMNS) + ",\n",
+        "{sym},EQ,1600,1620,1595,1610,100000,05-JUL-2024,INE009A01021,\n",
+    ),
+    (
+        ArchiveFormat.UDIFF,
+        date(2024, 7, 8),
+        ",".join(UDIFF_REQUIRED_COLUMNS) + "\n",
+        "2024-07-08,{sym},EQ,1600,1620,1595,1610,100000,INE009A01021\n",
+    ),
+])
+def test_validate_archive_handles_malformed_csv_and_oversized_fields(fmt, dt, hdr, row_tmpl):
+    # Oversized data field (> 131,072-byte default csv.field_size_limit)
+    big_data = _make_stored_zip("data.csv", (hdr + row_tmpl.format(sym="A" * 140_000)).encode("utf-8"))
+    v_big = validate_archive(big_data, dt, fmt)
+    assert not v_big.ok and v_big.error_classification == "malformed_csv"
+
+    # Oversized header field
+    big_hdr = _make_stored_zip("hdr.csv", (("H" * 140_000) + "," + hdr + row_tmpl.format(sym="INFY")).encode("utf-8"))
+    v_hdr = validate_archive(big_hdr, dt, fmt)
+    assert not v_hdr.ok and v_hdr.error_classification == "malformed_csv"
+
+    # Invalid UTF-8 encoding
+    bad_enc = _make_stored_zip("enc.csv", b"\xff\xfe\x00\x01")
+    v_enc = validate_archive(bad_enc, dt, fmt)
+    assert not v_enc.ok and v_enc.error_classification == "encoding_error"
+
+
+def test_acquirer_handles_oversized_csv_field_safely_and_resumes(tmp_path: Path):
+    dt = date(2024, 7, 8)
+    hdr = ",".join(UDIFF_REQUIRED_COLUMNS) + "\n"
+    bad_csv = (hdr + f"2024-07-08,{'A' * 140_000},EQ,100,105,99,102,1000,INE009A01021\n").encode("utf-8")
+    bad_payload = _make_stored_zip("bad.csv", bad_csv)
+    good_payload = _make_zip("good.csv", _udiff_csv("2024-07-08"))
+
+    # Acquire malformed archive: must NOT raise csv.Error, must record failure, no promotion, no .part leak.
+    acq_bad, _ = _make_acquirer(
+        tmp_path,
+        [_FakeResp(200, bad_payload, {"Content-Length": str(len(bad_payload))})],
+        max_retries=0,
+    )
+    summary_bad = acq_bad.acquire_dates([dt])
+    assert not summary_bad.ok
+    rec = summary_bad.records[0]
+    assert rec.status == AcquisitionStatus.FAILED.value
+    assert rec.error_classification == "malformed_csv"
+    assert rec.retry_eligible is False
+    raw_dir = tmp_path / "raw"
+    assert list(raw_dir.rglob("*.part")) == []
+    assert not (raw_dir / rec.archive_path).exists()
+
+    # Subsequent run with valid archive succeeds (proves writer lock was released cleanly).
+    acq_good, _ = _make_acquirer(
+        tmp_path,
+        [_FakeResp(200, good_payload, {"Content-Length": str(len(good_payload))})],
+        max_retries=0,
+    )
+    summary_good = acq_good.acquire_dates([dt])
+    assert summary_good.ok
+    assert summary_good.records[0].status == AcquisitionStatus.DOWNLOADED.value
+    assert (raw_dir / summary_good.records[0].archive_path).is_file()
+
+    # Offline cache verification reports healthy archive.
+    verify_sum = acq_good.acquire_dates([dt], verify_cache_only=True)
+    assert verify_sum.ok and verify_sum.counts.get("cache_hit") == 1
