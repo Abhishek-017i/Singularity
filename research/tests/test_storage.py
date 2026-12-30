@@ -249,10 +249,11 @@ def test_atomic_generation_publication_and_failure_injection(tmp_path: Path):
     assert not [d for d in (base / "generations").iterdir() if d.name.startswith(".staging-")]
     assert unrelated.read_text(encoding="utf-8") == "safe"
 
-    # Concurrent publication lock blocks overlapping writer
+    # Concurrent publication lock blocks overlapping writer (OS-managed lock)
+    from research.data_pipeline.storage import _publication_lock
+
     lock = base / ".publish.lock"
-    lock.write_text("99999:other", encoding="utf-8")
-    try:
+    with _publication_lock(lock):
         with pytest.raises(RuntimeError, match="concurrent publication lock"):
             publish_dataset_generation(
                 base,
@@ -260,8 +261,6 @@ def test_atomic_generation_publication_and_failure_injection(tmp_path: Path):
                 {"raw/prices.parquet": lambda p: write_raw_prices_parquet([_row()], p)},
                 {},
             )
-    finally:
-        lock.unlink()
 
     # Unsafe generation_id and artifact path rejected
     with pytest.raises(ValueError, match="unsafe generation_id"):

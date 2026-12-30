@@ -15,6 +15,7 @@ Never stores raw observations as certified adjusted prices.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -24,7 +25,7 @@ import os
 from pathlib import Path
 import shutil
 import tempfile
-from typing import Callable
+from typing import Callable, Iterator
 import uuid
 
 import pyarrow as pa
@@ -364,17 +365,75 @@ def _validate_generation_id(generation_id: str) -> None:
         raise ValueError(f"unsafe generation_id: {generation_id!r}")
 
 
+@contextmanager
+def _publication_lock(lock_path: Path) -> Iterator[Path]:
+    """Cross-process OS-managed exclusive lock (auto-released on crash).
+
+    Uses ``msvcrt.locking(LK_NBLCK)`` on Windows and ``fcntl.flock(LOCK_EX|LOCK_NB)``
+    on POSIX. Never leaves a stale lock after abnormal process termination and
+    never removes another active writer's lock.
+    """
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    handle = lock_path.open("a+b")
+    locked = False
+    try:
+        handle.seek(0)
+        if os.name == "nt":
+            import msvcrt
+
+            try:
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError as exc:
+                raise RuntimeError(f"concurrent publication lock active: {lock_path}") from exc
+        else:  # pragma: no cover - POSIX path tested on Linux CI
+            import fcntl
+
+            try:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise RuntimeError(f"concurrent publication lock active: {lock_path}") from exc
+        locked = True
+        handle.seek(0)
+        handle.truncate()
+        handle.write(f"pid={os.getpid()}\n".encode("utf-8"))
+        handle.flush()
+        yield lock_path
+    finally:
+        if locked:
+            try:
+                handle.seek(0)
+                if os.name == "nt":
+                    import msvcrt
+
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+                else:  # pragma: no cover
+                    import fcntl
+
+                    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+        handle.close()
+
+
+_UNSET = object()
+
+
 def publish_dataset_generation(
     base_dir: Path,
     generation_id: str,
     writers: dict[str, Callable[[Path], None]],
     manifest_metadata: dict,
+    expected_parent_generation: object = _UNSET,
 ) -> dict:
     """Atomically publish an immutable dataset generation and swap ``current.json``.
 
     All artifacts are written and checksummed inside a private staging directory
-    before promotion under ``base_dir/generations/<generation_id>``. An exclusive
-    ``base_dir/.publish.lock`` file prevents concurrent publication races.
+    before promotion under ``base_dir/generations/<generation_id>``. An
+    OS-managed ``base_dir/.publish.lock`` file prevents concurrent publication
+    races and auto-releases if a writer crashes. If ``expected_parent_generation``
+    is supplied, verifies inside the lock that ``current.json`` still points to
+    that generation (or does not exist when ``None``) so stale writers cannot
+    silently drop accepted observations.
     """
     _validate_generation_id(generation_id)
     base_dir = Path(base_dir)
@@ -383,15 +442,16 @@ def publish_dataset_generation(
     gens_dir.mkdir(parents=True, exist_ok=True)
     lock_path = base_dir / ".publish.lock"
 
-    try:
-        fd = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError as exc:
-        raise RuntimeError(f"concurrent publication lock active: {lock_path}") from exc
-    try:
-        os.write(fd, f"{os.getpid()}:{generation_id}".encode("utf-8"))
-        os.close(fd)
-        fd = -1
-
+    with _publication_lock(lock_path):
+        if expected_parent_generation is not _UNSET:
+            cur_ptr = base_dir / "current.json"
+            active_gen: str | None = None
+            if cur_ptr.is_file():
+                active_gen = json.loads(cur_ptr.read_text(encoding="utf-8")).get("generation_id")
+            if active_gen != expected_parent_generation:
+                raise RuntimeError(
+                    f"stale parent generation: expected {expected_parent_generation!r}, active is {active_gen!r}"
+                )
         staging = gens_dir / f".staging-{generation_id}-{uuid.uuid4().hex}"
         staging.mkdir(parents=True, exist_ok=False)
         target = gens_dir / generation_id
@@ -441,11 +501,6 @@ def publish_dataset_generation(
             if staging.exists():
                 shutil.rmtree(staging, ignore_errors=True)
             raise
-    finally:
-        if fd >= 0:
-            os.close(fd)
-        if lock_path.exists():
-            lock_path.unlink()
 
 
 def verify_published_generation(base_dir: Path) -> dict:

@@ -50,7 +50,7 @@ MUTANTS: tuple[Mutant, ...] = (
     Mutant("S16", "research/data_pipeline/storage.py", "if len(raw) != info[\"bytes\"]:", "if False:", "skip artifact byte-size check"),
     Mutant("S17", "research/data_pipeline/storage.py", "if got_sha != info[\"sha256\"]:", "if False:", "skip artifact SHA-256 verification"),
     Mutant("S18", "research/data_pipeline/storage.py", "if existing_manifest.is_file() and _sha256_file(existing_manifest) == manifest_sha:", "if True:", "overwrite differing immutable generation"),
-    Mutant("S19", "research/data_pipeline/storage.py", "fd = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)", "fd = os.open(lock_path, os.O_CREAT | os.O_WRONLY)", "disable exclusive publish lock"),
+    Mutant("S19", "research/data_pipeline/storage.py", "msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)", "pass", "disable OS-managed publish lock"),
     Mutant("S20", "research/data_pipeline/storage.py", 'if "/" in generation_id or "\\\\" in generation_id or ".." in generation_id or generation_id.startswith("."):', "if False:", "disable unsafe generation_id guard"),
     Mutant("E01", "research/data_pipeline/export.py", 'CONTRACT_1_HEADER = "date,ticker,open,high,low,close,volume"', 'CONTRACT_1_HEADER = "date,symbol,open,high,low,close,volume"', "wrong Contract 1 CSV header"),
     Mutant("E02", "research/data_pipeline/export.py", 's = format(val, "f")', "s = str(val)", "allow scientific notation in CSV"),
