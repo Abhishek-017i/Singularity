@@ -12,7 +12,7 @@
 ## Week 1 — Deliverables
 
 [Lab 1 outputs and calculations](backtester/lab1/README.md) are saved. Final validator approval is pending.
-[Data review](research/docs/week1_validation.md) records 20 price comparisons, a worked bonus and five annual exports. Full adjusted prices remain pending.
+[Data review](research/docs/week1_validation.md) records 20 price comparisons, a worked bonus and five annual exports. The 57-stock retrospective research copy is ready for review. Three histories and production certification remain outstanding.
 
 - [ ] **Lab 1 (`backtester/lab1/`):** Tests A–E + Bug E fix + own 5-day NSE stock check
 - [x] **Lab 2 (`exchange/`):** `worksheet.csv`, `DESIGN.md`, seven reported official fixture checks + `my_test/`
