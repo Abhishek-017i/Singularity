@@ -138,18 +138,23 @@ def load_inputs(prices, weights, fee=0.001, slippage=0.0) -> ReplayInputs:
     return ReplayInputs(tickers, tuple(sessions), fee, slippage)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def parse_cli(description, argv=None) -> ReplayInputs:
+    """Share the positional lab arguments between preflight and replay."""
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("prices")
     parser.add_argument("weights")
     parser.add_argument("rates", nargs="*", metavar="RATE")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if len(args.rates) not in (0, 2):
         parser.error("supply both fee and slippage, or omit both")
     try:
-        data = load_inputs(args.prices, args.weights, *args.rates)
+        return load_inputs(args.prices, args.weights, *args.rates)
     except InputError as exc:
         parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    data = parse_cli(__doc__)
     count = sum(s.weights is not None for s in data.sessions)
     print(f"Valid: {len(data.sessions)} sessions, {len(data.tickers)} tickers, "
           f"{count} decision dates, fee={data.fee:g}, slippage={data.slippage:g}")
