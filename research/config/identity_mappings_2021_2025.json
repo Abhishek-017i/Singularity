@@ -1,0 +1,2518 @@
+{
+  "schema_version": 1,
+  "window": {
+    "start": "2021-01-01",
+    "end": "2025-12-31"
+  },
+  "selected": [
+    {
+      "security_id": "SEC_0001",
+      "universe_ticker": "ADANIPORTS",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0002",
+      "universe_ticker": "ASIANPAINT",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0003",
+      "universe_ticker": "BHARTIARTL",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0004",
+      "universe_ticker": "DLF",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0005",
+      "universe_ticker": "EICHERMOT",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0006",
+      "universe_ticker": "ETERNAL",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0007",
+      "universe_ticker": "GAIL",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0008",
+      "universe_ticker": "GRASIM",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0009",
+      "universe_ticker": "HDFCAMC",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0010",
+      "universe_ticker": "HINDALCO",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0011",
+      "universe_ticker": "INFY",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0012",
+      "universe_ticker": "ITC",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0013",
+      "universe_ticker": "LT",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0014",
+      "universe_ticker": "LTM",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0015",
+      "universe_ticker": "MAXHEALTH",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0016",
+      "universe_ticker": "POLYCAB",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0017",
+      "universe_ticker": "POWERGRID",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0018",
+      "universe_ticker": "SOLARINDS",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0019",
+      "universe_ticker": "TITAN",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0020",
+      "universe_ticker": "VBL",
+      "readiness": "quarantined"
+    },
+    {
+      "security_id": "SEC_0021",
+      "universe_ticker": "ATGL",
+      "readiness": "retrospective_only"
+    },
+    {
+      "security_id": "SEC_0022",
+      "universe_ticker": "BERGEPAINT",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0023",
+      "universe_ticker": "GODREJIND",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0024",
+      "universe_ticker": "INDUSTOWER",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0025",
+      "universe_ticker": "JSWINFRA",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0026",
+      "universe_ticker": "KEI",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0027",
+      "universe_ticker": "LAURUSLABS",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0028",
+      "universe_ticker": "MPHASIS",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0029",
+      "universe_ticker": "NAM-INDIA",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0030",
+      "universe_ticker": "NH",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0031",
+      "universe_ticker": "NHPC",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0032",
+      "universe_ticker": "NYKAA",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0033",
+      "universe_ticker": "PAGEIND",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0034",
+      "universe_ticker": "PRESTIGE",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0035",
+      "universe_ticker": "RADICO",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0036",
+      "universe_ticker": "RVNL",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0037",
+      "universe_ticker": "SAIL",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0038",
+      "universe_ticker": "SHREECEM",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0039",
+      "universe_ticker": "SRF",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0040",
+      "universe_ticker": "UNOMINDA",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0041",
+      "universe_ticker": "ACC",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0042",
+      "universe_ticker": "AFFLE",
+      "readiness": "quarantined"
+    },
+    {
+      "security_id": "SEC_0043",
+      "universe_ticker": "AVANTIFEED",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0044",
+      "universe_ticker": "CANHLIFE",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0045",
+      "universe_ticker": "GRANULES",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0046",
+      "universe_ticker": "IGIL",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0047",
+      "universe_ticker": "INDIAMART",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0048",
+      "universe_ticker": "JAINREC",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0049",
+      "universe_ticker": "JUBLINGREA",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0050",
+      "universe_ticker": "KAJARIACER",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0051",
+      "universe_ticker": "MGL",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0052",
+      "universe_ticker": "NAVA",
+      "readiness": "quarantined"
+    },
+    {
+      "security_id": "SEC_0053",
+      "universe_ticker": "PFOCUS",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0054",
+      "universe_ticker": "RAILTEL",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0055",
+      "universe_ticker": "SIGNATURE",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0056",
+      "universe_ticker": "SUNTV",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0057",
+      "universe_ticker": "SYRMA",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0058",
+      "universe_ticker": "TECHNOE",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0059",
+      "universe_ticker": "TENNIND",
+      "readiness": "strict_pit"
+    },
+    {
+      "security_id": "SEC_0060",
+      "universe_ticker": "TRIDENT",
+      "readiness": "strict_pit"
+    }
+  ],
+  "mappings": [
+    {
+      "security_id": "SEC_0001",
+      "universe_ticker": "ADANIPORTS",
+      "exchange": "NSE",
+      "historical_symbol": "ADANIPORTS",
+      "historical_isin": "INE742F01042",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0002",
+      "universe_ticker": "ASIANPAINT",
+      "exchange": "NSE",
+      "historical_symbol": "ASIANPAINT",
+      "historical_isin": "INE021A01026",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0003",
+      "universe_ticker": "BHARTIARTL",
+      "exchange": "NSE",
+      "historical_symbol": "BHARTIARTL",
+      "historical_isin": "INE397D01024",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0004",
+      "universe_ticker": "DLF",
+      "exchange": "NSE",
+      "historical_symbol": "DLF",
+      "historical_isin": "INE271C01023",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0005",
+      "universe_ticker": "EICHERMOT",
+      "exchange": "NSE",
+      "historical_symbol": "EICHERMOT",
+      "historical_isin": "INE066A01021",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0006",
+      "universe_ticker": "ETERNAL",
+      "exchange": "NSE",
+      "historical_symbol": "ZOMATO",
+      "historical_isin": "INE758T01015",
+      "valid_from": "2021-07-23",
+      "valid_to": "2025-04-08",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-07-23",
+      "announcement_date": null,
+      "availability_date": "2021-07-23",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-07-23",
+          "description": "legacy/2021/07/cm23JUL2021bhav.csv.zip SHA256 71b8ac34db617ff6073ef9c7ccb7dbd4fe0742db69da978eabab8c25a96adbb9",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-04-08",
+          "description": "udiff/2025/04/BhavCopy_NSE_CM_0_0_0_20250408_F_0000.csv.zip SHA256 05e7abeacc4377cb3cc83d59ee0634da5dc793bb3189cb00ec6628c342814726",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0006",
+      "universe_ticker": "ETERNAL",
+      "exchange": "NSE",
+      "historical_symbol": "ETERNAL",
+      "historical_isin": "INE758T01015",
+      "valid_from": "2025-04-09",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "symbol_rename",
+      "effective_date": "2025-04-09",
+      "announcement_date": "2025-04-03",
+      "availability_date": "2025-04-09",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2025-04-09",
+          "description": "udiff/2025/04/BhavCopy_NSE_CM_0_0_0_20250409_F_0000.csv.zip SHA256 a39d4aa652b071391c654a060099e640a3fd9f0c3554dc799ad497bc454392bf",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "identity_evidence/nse/CML67420.pdf",
+          "url": "https://nsearchives.nseindia.com/content/circulars/CML67420.pdf",
+          "description": "ZOMATO -> ETERNAL symbol/name rename SHA256 f0ee1ddfa019753b0c04718e3e55761e74dafef34c5763be3d28000e9759afd4",
+          "source_type": "official_pdf"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ",
+      "corporate_event_date": "2025-04-09",
+      "date_type": "effective",
+      "event_verified": true,
+      "event_availability_proxy": "2025-04-03"
+    },
+    {
+      "security_id": "SEC_0007",
+      "universe_ticker": "GAIL",
+      "exchange": "NSE",
+      "historical_symbol": "GAIL",
+      "historical_isin": "INE129A01019",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0008",
+      "universe_ticker": "GRASIM",
+      "exchange": "NSE",
+      "historical_symbol": "GRASIM",
+      "historical_isin": "INE047A01021",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0009",
+      "universe_ticker": "HDFCAMC",
+      "exchange": "NSE",
+      "historical_symbol": "HDFCAMC",
+      "historical_isin": "INE127D01025",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0010",
+      "universe_ticker": "HINDALCO",
+      "exchange": "NSE",
+      "historical_symbol": "HINDALCO",
+      "historical_isin": "INE038A01020",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0011",
+      "universe_ticker": "INFY",
+      "exchange": "NSE",
+      "historical_symbol": "INFY",
+      "historical_isin": "INE009A01021",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0012",
+      "universe_ticker": "ITC",
+      "exchange": "NSE",
+      "historical_symbol": "ITC",
+      "historical_isin": "INE154A01025",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0013",
+      "universe_ticker": "LT",
+      "exchange": "NSE",
+      "historical_symbol": "LT",
+      "historical_isin": "INE018A01030",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0014",
+      "universe_ticker": "LTM",
+      "exchange": "NSE",
+      "historical_symbol": "LTI",
+      "historical_isin": "INE214T01019",
+      "valid_from": "2021-01-01",
+      "valid_to": "2022-12-02",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2022-12-02",
+          "description": "legacy/2022/12/cm02DEC2022bhav.csv.zip SHA256 26b29064fb8ca4418f1ce1c36563a4d2f0cae701c9123982b23ed64014d9da64",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0014",
+      "universe_ticker": "LTM",
+      "exchange": "NSE",
+      "historical_symbol": "LTIM",
+      "historical_isin": "INE214T01019",
+      "valid_from": "2022-12-05",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "symbol_rename",
+      "effective_date": "2022-12-05",
+      "announcement_date": "2022-11-25",
+      "availability_date": "2022-12-05",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2022-12-05",
+          "description": "legacy/2022/12/cm05DEC2022bhav.csv.zip SHA256 88f76d2c3439378b46e4f0ee4e064d294d37792f7c7682118ec55dd5e0e61f32",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "identity_evidence/nse/CML54604.pdf",
+          "url": "https://nsearchives.nseindia.com/content/circulars/CML54604.pdf",
+          "description": "LTI -> LTIM symbol/name rename SHA256 98be3caf9cfcfbf06467ee7ba982b33109443578ac611266af0dc700ee17652f",
+          "source_type": "official_pdf"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ",
+      "corporate_event_date": "2022-12-05",
+      "date_type": "effective",
+      "event_verified": true,
+      "event_availability_proxy": "2022-11-25"
+    },
+    {
+      "security_id": "SEC_0015",
+      "universe_ticker": "MAXHEALTH",
+      "exchange": "NSE",
+      "historical_symbol": "MAXHEALTH",
+      "historical_isin": "INE027H01010",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0016",
+      "universe_ticker": "POLYCAB",
+      "exchange": "NSE",
+      "historical_symbol": "POLYCAB",
+      "historical_isin": "INE455K01017",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0017",
+      "universe_ticker": "POWERGRID",
+      "exchange": "NSE",
+      "historical_symbol": "POWERGRID",
+      "historical_isin": "INE752E01010",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0018",
+      "universe_ticker": "SOLARINDS",
+      "exchange": "NSE",
+      "historical_symbol": "SOLARINDS",
+      "historical_isin": "INE343H01029",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0019",
+      "universe_ticker": "TITAN",
+      "exchange": "NSE",
+      "historical_symbol": "TITAN",
+      "historical_isin": "INE280A01028",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0021",
+      "universe_ticker": "ATGL",
+      "exchange": "NSE",
+      "historical_symbol": "ADANIGAS",
+      "historical_isin": "INE399L01023",
+      "valid_from": "2021-01-01",
+      "valid_to": "2021-01-12",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-12",
+          "description": "legacy/2021/01/cm12JAN2021bhav.csv.zip SHA256 df7f66f0ab35a6bd0022eca05ad750d472c85e065af008b7b42eceeb04da0784",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0021",
+      "universe_ticker": "ATGL",
+      "exchange": "NSE",
+      "historical_symbol": "ATGL",
+      "historical_isin": "INE399L01023",
+      "valid_from": "2021-01-13",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "symbol_rename",
+      "effective_date": "2021-01-13",
+      "announcement_date": null,
+      "availability_date": null,
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-13",
+          "description": "legacy/2021/01/cm13JAN2021bhav.csv.zip SHA256 9d678139e6ed2eb669c0a212dbcd2e12902906c66960544cd99eafeb9a3cfefa",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "identity_evidence/symbolchange.csv",
+          "url": "https://nsearchives.nseindia.com/content/equities/symbolchange.csv",
+          "description": "ADANIGAS -> ATGL SHA256 eafee4aa676b6f55aca204c3e3d9752c97af506a2b7ca40b35824ef855fe8f1c",
+          "source_type": "exchange_history"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ",
+      "corporate_event_date": "2021-01-13",
+      "date_type": "effective",
+      "event_verified": true,
+      "event_availability_proxy": null
+    },
+    {
+      "security_id": "SEC_0022",
+      "universe_ticker": "BERGEPAINT",
+      "exchange": "NSE",
+      "historical_symbol": "BERGEPAINT",
+      "historical_isin": "INE463A01038",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0023",
+      "universe_ticker": "GODREJIND",
+      "exchange": "NSE",
+      "historical_symbol": "GODREJIND",
+      "historical_isin": "INE233A01035",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0024",
+      "universe_ticker": "INDUSTOWER",
+      "exchange": "NSE",
+      "historical_symbol": "INDUSTOWER",
+      "historical_isin": "INE121J01017",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0025",
+      "universe_ticker": "JSWINFRA",
+      "exchange": "NSE",
+      "historical_symbol": "JSWINFRA",
+      "historical_isin": "INE880J01026",
+      "valid_from": "2023-10-03",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2023-10-03",
+      "announcement_date": null,
+      "availability_date": "2023-10-03",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2023-10-03",
+          "description": "legacy/2023/10/cm03OCT2023bhav.csv.zip SHA256 33e95645a539d966cdb1426cb8d7dbc0f1fbc98c920bb5e65a94b031ace41f28",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0026",
+      "universe_ticker": "KEI",
+      "exchange": "NSE",
+      "historical_symbol": "KEI",
+      "historical_isin": "INE878B01027",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0027",
+      "universe_ticker": "LAURUSLABS",
+      "exchange": "NSE",
+      "historical_symbol": "LAURUSLABS",
+      "historical_isin": "INE947Q01028",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0028",
+      "universe_ticker": "MPHASIS",
+      "exchange": "NSE",
+      "historical_symbol": "MPHASIS",
+      "historical_isin": "INE356A01018",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0029",
+      "universe_ticker": "NAM-INDIA",
+      "exchange": "NSE",
+      "historical_symbol": "NAM-INDIA",
+      "historical_isin": "INE298J01013",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0030",
+      "universe_ticker": "NH",
+      "exchange": "NSE",
+      "historical_symbol": "NH",
+      "historical_isin": "INE410P01011",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0031",
+      "universe_ticker": "NHPC",
+      "exchange": "NSE",
+      "historical_symbol": "NHPC",
+      "historical_isin": "INE848E01016",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0032",
+      "universe_ticker": "NYKAA",
+      "exchange": "NSE",
+      "historical_symbol": "NYKAA",
+      "historical_isin": "INE388Y01029",
+      "valid_from": "2021-11-10",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-11-10",
+      "announcement_date": null,
+      "availability_date": "2021-11-10",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-11-10",
+          "description": "legacy/2021/11/cm10NOV2021bhav.csv.zip SHA256 57b5eae345b2509c8db2e79c1c05edde1291b431adcb9642a9736609d9db0280",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0033",
+      "universe_ticker": "PAGEIND",
+      "exchange": "NSE",
+      "historical_symbol": "PAGEIND",
+      "historical_isin": "INE761H01022",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0034",
+      "universe_ticker": "PRESTIGE",
+      "exchange": "NSE",
+      "historical_symbol": "PRESTIGE",
+      "historical_isin": "INE811K01011",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0035",
+      "universe_ticker": "RADICO",
+      "exchange": "NSE",
+      "historical_symbol": "RADICO",
+      "historical_isin": "INE944F01028",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0036",
+      "universe_ticker": "RVNL",
+      "exchange": "NSE",
+      "historical_symbol": "RVNL",
+      "historical_isin": "INE415G01027",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0037",
+      "universe_ticker": "SAIL",
+      "exchange": "NSE",
+      "historical_symbol": "SAIL",
+      "historical_isin": "INE114A01011",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0038",
+      "universe_ticker": "SHREECEM",
+      "exchange": "NSE",
+      "historical_symbol": "SHREECEM",
+      "historical_isin": "INE070A01015",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0039",
+      "universe_ticker": "SRF",
+      "exchange": "NSE",
+      "historical_symbol": "SRF",
+      "historical_isin": "INE647A01010",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0040",
+      "universe_ticker": "UNOMINDA",
+      "exchange": "NSE",
+      "historical_symbol": "MINDAIND",
+      "historical_isin": "INE405E01023",
+      "valid_from": "2021-01-01",
+      "valid_to": "2022-08-04",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2022-08-04",
+          "description": "legacy/2022/08/cm04AUG2022bhav.csv.zip SHA256 fb49642c2ac9102a9127a86d93093961bb94d302d5f07a6fb4369fe95edee0c2",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0040",
+      "universe_ticker": "UNOMINDA",
+      "exchange": "NSE",
+      "historical_symbol": "UNOMINDA",
+      "historical_isin": "INE405E01023",
+      "valid_from": "2022-08-05",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "symbol_rename",
+      "effective_date": "2022-08-05",
+      "announcement_date": "2022-08-01",
+      "availability_date": "2022-08-05",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2022-08-05",
+          "description": "legacy/2022/08/cm05AUG2022bhav.csv.zip SHA256 2d0def0a27f95de37b9e11d1c0a290c6235e8c30589633c2e704061c8f2fab67",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "identity_evidence/nse/CML53163.pdf",
+          "url": "https://nsearchives.nseindia.com/content/circulars/CML53163.pdf",
+          "description": "MINDAIND -> UNOMINDA symbol/name rename SHA256 53d56c25673a8c239141333ef2190ce9aace2de13451d29ba601b2ad74add009",
+          "source_type": "official_pdf"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ",
+      "corporate_event_date": "2022-08-05",
+      "date_type": "effective",
+      "event_verified": true,
+      "event_availability_proxy": "2022-08-01"
+    },
+    {
+      "security_id": "SEC_0041",
+      "universe_ticker": "ACC",
+      "exchange": "NSE",
+      "historical_symbol": "ACC",
+      "historical_isin": "INE012A01025",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0043",
+      "universe_ticker": "AVANTIFEED",
+      "exchange": "NSE",
+      "historical_symbol": "AVANTIFEED",
+      "historical_isin": "INE871C01038",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0044",
+      "universe_ticker": "CANHLIFE",
+      "exchange": "NSE",
+      "historical_symbol": "CANHLIFE",
+      "historical_isin": "INE01TY01017",
+      "valid_from": "2025-10-17",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2025-10-17",
+      "announcement_date": null,
+      "availability_date": "2025-10-17",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2025-10-17",
+          "description": "udiff/2025/10/BhavCopy_NSE_CM_0_0_0_20251017_F_0000.csv.zip SHA256 8fa1328466662888d3a0c186809f0a9ed08418ce0ca2289eca3f839f8e6db670",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0045",
+      "universe_ticker": "GRANULES",
+      "exchange": "NSE",
+      "historical_symbol": "GRANULES",
+      "historical_isin": "INE101D01020",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0046",
+      "universe_ticker": "IGIL",
+      "exchange": "NSE",
+      "historical_symbol": "IGIL",
+      "historical_isin": "INE0Q9301021",
+      "valid_from": "2024-12-20",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2024-12-20",
+      "announcement_date": null,
+      "availability_date": "2024-12-20",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2024-12-20",
+          "description": "udiff/2024/12/BhavCopy_NSE_CM_0_0_0_20241220_F_0000.csv.zip SHA256 29be1ec4253b3bd2c5c8f0d9e9d5e97f83a0f0887532a5895daecdcff9f43610",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0047",
+      "universe_ticker": "INDIAMART",
+      "exchange": "NSE",
+      "historical_symbol": "INDIAMART",
+      "historical_isin": "INE933S01016",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0048",
+      "universe_ticker": "JAINREC",
+      "exchange": "NSE",
+      "historical_symbol": "JAINREC",
+      "historical_isin": "INE0YD401026",
+      "valid_from": "2025-10-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2025-10-01",
+      "announcement_date": null,
+      "availability_date": "2025-10-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2025-10-01",
+          "description": "udiff/2025/10/BhavCopy_NSE_CM_0_0_0_20251001_F_0000.csv.zip SHA256 abc637d3e093f2c37eecaebcf8f19243f5916294eeb4a655e91a7eb45922a820",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0049",
+      "universe_ticker": "JUBLINGREA",
+      "exchange": "NSE",
+      "historical_symbol": "JUBLINGREA",
+      "historical_isin": "INE0BY001018",
+      "valid_from": "2021-04-06",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-04-06",
+      "announcement_date": null,
+      "availability_date": "2021-04-06",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-04-06",
+          "description": "legacy/2021/04/cm06APR2021bhav.csv.zip SHA256 5988a64f027b11daf5fd0a63bd8764548398ffa4de39bf85a8b3911a3836ea6f",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0050",
+      "universe_ticker": "KAJARIACER",
+      "exchange": "NSE",
+      "historical_symbol": "KAJARIACER",
+      "historical_isin": "INE217B01036",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0051",
+      "universe_ticker": "MGL",
+      "exchange": "NSE",
+      "historical_symbol": "MGL",
+      "historical_isin": "INE002S01010",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0053",
+      "universe_ticker": "PFOCUS",
+      "exchange": "NSE",
+      "historical_symbol": "PFOCUS",
+      "historical_isin": "INE367G01038",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0054",
+      "universe_ticker": "RAILTEL",
+      "exchange": "NSE",
+      "historical_symbol": "RAILTEL",
+      "historical_isin": "INE0DD101019",
+      "valid_from": "2021-02-26",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-02-26",
+      "announcement_date": null,
+      "availability_date": "2021-02-26",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-02-26",
+          "description": "legacy/2021/02/cm26FEB2021bhav.csv.zip SHA256 326de9e840c8c198db0acb22f353370c447f0aecd77964b9fa328e02bc3f13e8",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0055",
+      "universe_ticker": "SIGNATURE",
+      "exchange": "NSE",
+      "historical_symbol": "SIGNATURE",
+      "historical_isin": "INE903U01023",
+      "valid_from": "2023-09-27",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2023-09-27",
+      "announcement_date": null,
+      "availability_date": "2023-09-27",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2023-09-27",
+          "description": "legacy/2023/09/cm27SEP2023bhav.csv.zip SHA256 21d0d727a80f7d0e6eb61d7c654ae601e279419fb314fe59f994324cbb161838",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0056",
+      "universe_ticker": "SUNTV",
+      "exchange": "NSE",
+      "historical_symbol": "SUNTV",
+      "historical_isin": "INE424H01027",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0057",
+      "universe_ticker": "SYRMA",
+      "exchange": "NSE",
+      "historical_symbol": "SYRMA",
+      "historical_isin": "INE0DYJ01015",
+      "valid_from": "2022-08-26",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2022-08-26",
+      "announcement_date": null,
+      "availability_date": "2022-08-26",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2022-08-26",
+          "description": "legacy/2022/08/cm26AUG2022bhav.csv.zip SHA256 e8f48dc4aa65b12d420cd3754d50d09ad267873e80f2d0e3c30f6194c0dacd79",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0058",
+      "universe_ticker": "TECHNOE",
+      "exchange": "NSE",
+      "historical_symbol": "TECHNOE",
+      "historical_isin": "INE285K01026",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0059",
+      "universe_ticker": "TENNIND",
+      "exchange": "NSE",
+      "historical_symbol": "TENNIND",
+      "historical_isin": "INE19RI01016",
+      "valid_from": "2025-11-19",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2025-11-19",
+      "announcement_date": null,
+      "availability_date": "2025-11-19",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2025-11-19",
+          "description": "udiff/2025/11/BhavCopy_NSE_CM_0_0_0_20251119_F_0000.csv.zip SHA256 65f7826a17d3d06b3f067b377d8763e6921f9d1c12e15d9c5d53c29925c17a54",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    },
+    {
+      "security_id": "SEC_0060",
+      "universe_ticker": "TRIDENT",
+      "exchange": "NSE",
+      "historical_symbol": "TRIDENT",
+      "historical_isin": "INE064C01022",
+      "valid_from": "2021-01-01",
+      "valid_to": "2025-12-31",
+      "trading_series": "EQ",
+      "event_type": "initial_observation",
+      "effective_date": "2021-01-01",
+      "announcement_date": null,
+      "availability_date": "2021-01-01",
+      "evidence_refs": [
+        {
+          "source_id": "bhavcopy/manifest.json#2021-01-01",
+          "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+          "source_type": "local_bhavcopy"
+        },
+        {
+          "source_id": "bhavcopy/manifest.json#2025-12-31",
+          "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+          "source_type": "local_bhavcopy"
+        }
+      ],
+      "evidence_status": "verified",
+      "provenance": "reconciled_bhavcopy_EQ"
+    }
+  ],
+  "transitions": [],
+  "quarantine": [
+    {
+      "security_id": "SEC_0020",
+      "universe_ticker": "VBL",
+      "reason": "No authoritative ISIN linkage",
+      "mappings": [
+        {
+          "security_id": "SEC_0020",
+          "universe_ticker": "VBL",
+          "exchange": "NSE",
+          "historical_symbol": "VBL",
+          "historical_isin": "INE200M01013",
+          "valid_from": "2021-01-01",
+          "valid_to": "2023-06-14",
+          "trading_series": "EQ",
+          "event_type": "initial_observation",
+          "effective_date": "2021-01-01",
+          "announcement_date": null,
+          "availability_date": "2021-01-01",
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2021-01-01",
+              "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2023-06-14",
+              "description": "legacy/2023/06/cm14JUN2023bhav.csv.zip SHA256 041cfdd8818863b7d5c75b2ebc5f90a385a73230dd21188f97a843694ad5d6bf",
+              "source_type": "local_bhavcopy"
+            }
+          ],
+          "evidence_status": "observed_unverified",
+          "provenance": "reconciled_bhavcopy_EQ"
+        },
+        {
+          "security_id": "SEC_0020",
+          "universe_ticker": "VBL",
+          "exchange": "NSE",
+          "historical_symbol": "VBL",
+          "historical_isin": "INE200M01021",
+          "valid_from": "2023-06-15",
+          "valid_to": "2024-09-11",
+          "trading_series": "EQ",
+          "event_type": "isin_replacement",
+          "effective_date": "2023-06-15",
+          "announcement_date": "2023-06-05",
+          "availability_date": null,
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2023-06-15",
+              "description": "legacy/2023/06/cm15JUN2023bhav.csv.zip SHA256 872d0bbc89f2575cbafd5f1fc082113228f5487ec4e0c3f8f613c34bb38479f4",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2024-09-11",
+              "description": "udiff/2024/09/BhavCopy_NSE_CM_0_0_0_20240911_F_0000.csv.zip SHA256 be1ba213b1a938366dd947f8ed245c40ec4645699d2c19cea4b3d1634a873cf8",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "identity_evidence/VBL23.pdf",
+              "url": "https://www.varunbeverages.com/wp-content/uploads/2023/06/16-Intimation_RecordDate_Split.pdf",
+              "description": "VBL INR 10 to 5 record date SHA256 854d219e5d670e704b3898e93bf7cb08374906972481ac6d4518f0b513302f00",
+              "source_type": "official_pdf"
+            }
+          ],
+          "evidence_status": "observed_unverified",
+          "provenance": "reconciled_bhavcopy_EQ",
+          "corporate_event_date": "2023-06-15",
+          "date_type": "record",
+          "event_verified": true,
+          "event_availability_proxy": "2023-06-05"
+        },
+        {
+          "security_id": "SEC_0020",
+          "universe_ticker": "VBL",
+          "exchange": "NSE",
+          "historical_symbol": "VBL",
+          "historical_isin": "INE200M01039",
+          "valid_from": "2024-09-12",
+          "valid_to": "2025-12-31",
+          "trading_series": "EQ",
+          "event_type": "isin_replacement",
+          "effective_date": "2024-09-12",
+          "announcement_date": "2024-09-02",
+          "availability_date": null,
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2024-09-12",
+              "description": "udiff/2024/09/BhavCopy_NSE_CM_0_0_0_20240912_F_0000.csv.zip SHA256 3915bf76b91a93cf4a9df5ea27c0dae9bdc358934934fa9d9ccd46b62ed740fd",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2025-12-31",
+              "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "identity_evidence/VBL24.pdf",
+              "url": "https://www.varunbeverages.com/wp-content/uploads/2024/09/Intimation_RecordDate_Split-1.pdf",
+              "description": "VBL INR 5 to 2 record date SHA256 5f8fe9dd43254964d2677cae41b6dcb19fa18cf6d2fc3878392ac2d68af5b5d8",
+              "source_type": "official_pdf"
+            }
+          ],
+          "evidence_status": "observed_unverified",
+          "provenance": "reconciled_bhavcopy_EQ",
+          "corporate_event_date": "2024-09-12",
+          "date_type": "record",
+          "event_verified": true,
+          "event_availability_proxy": "2024-09-02"
+        }
+      ],
+      "transitions": [
+        {
+          "security_id": "SEC_0020",
+          "predecessor_isin": "INE200M01013",
+          "successor_isin": "INE200M01021",
+          "effective_date": "2023-06-15",
+          "event_type": "isin_replacement",
+          "evidence_status": "unresolved",
+          "availability_date": null,
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2023-06-14",
+              "description": "legacy/2023/06/cm14JUN2023bhav.csv.zip SHA256 041cfdd8818863b7d5c75b2ebc5f90a385a73230dd21188f97a843694ad5d6bf",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2023-06-15",
+              "description": "legacy/2023/06/cm15JUN2023bhav.csv.zip SHA256 872d0bbc89f2575cbafd5f1fc082113228f5487ec4e0c3f8f613c34bb38479f4",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2024-09-11",
+              "description": "udiff/2024/09/BhavCopy_NSE_CM_0_0_0_20240911_F_0000.csv.zip SHA256 be1ba213b1a938366dd947f8ed245c40ec4645699d2c19cea4b3d1634a873cf8",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "identity_evidence/VBL23.pdf",
+              "url": "https://www.varunbeverages.com/wp-content/uploads/2023/06/16-Intimation_RecordDate_Split.pdf",
+              "description": "VBL INR 10 to 5 record date SHA256 854d219e5d670e704b3898e93bf7cb08374906972481ac6d4518f0b513302f00",
+              "source_type": "official_pdf"
+            }
+          ]
+        },
+        {
+          "security_id": "SEC_0020",
+          "predecessor_isin": "INE200M01021",
+          "successor_isin": "INE200M01039",
+          "effective_date": "2024-09-12",
+          "event_type": "isin_replacement",
+          "evidence_status": "unresolved",
+          "availability_date": null,
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2024-09-11",
+              "description": "udiff/2024/09/BhavCopy_NSE_CM_0_0_0_20240911_F_0000.csv.zip SHA256 be1ba213b1a938366dd947f8ed245c40ec4645699d2c19cea4b3d1634a873cf8",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2024-09-12",
+              "description": "udiff/2024/09/BhavCopy_NSE_CM_0_0_0_20240912_F_0000.csv.zip SHA256 3915bf76b91a93cf4a9df5ea27c0dae9bdc358934934fa9d9ccd46b62ed740fd",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2025-12-31",
+              "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "identity_evidence/VBL24.pdf",
+              "url": "https://www.varunbeverages.com/wp-content/uploads/2024/09/Intimation_RecordDate_Split-1.pdf",
+              "description": "VBL INR 5 to 2 record date SHA256 5f8fe9dd43254964d2677cae41b6dcb19fa18cf6d2fc3878392ac2d68af5b5d8",
+              "source_type": "official_pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "security_id": "SEC_0042",
+      "universe_ticker": "AFFLE",
+      "reason": "No authoritative ISIN linkage",
+      "mappings": [
+        {
+          "security_id": "SEC_0042",
+          "universe_ticker": "AFFLE",
+          "exchange": "NSE",
+          "historical_symbol": "AFFLE",
+          "historical_isin": "INE00WC01019",
+          "valid_from": "2021-01-01",
+          "valid_to": "2021-10-07",
+          "trading_series": "EQ",
+          "event_type": "initial_observation",
+          "effective_date": "2021-01-01",
+          "announcement_date": null,
+          "availability_date": "2021-01-01",
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2021-01-01",
+              "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2021-10-07",
+              "description": "legacy/2021/10/cm07OCT2021bhav.csv.zip SHA256 cfc9c574686bd97fb846ed703893a0643a9d53cd973ace41d513efd3d21e5efd",
+              "source_type": "local_bhavcopy"
+            }
+          ],
+          "evidence_status": "observed_unverified",
+          "provenance": "reconciled_bhavcopy_EQ"
+        },
+        {
+          "security_id": "SEC_0042",
+          "universe_ticker": "AFFLE",
+          "exchange": "NSE",
+          "historical_symbol": "AFFLE",
+          "historical_isin": "INE00WC01027",
+          "valid_from": "2021-10-08",
+          "valid_to": "2025-12-31",
+          "trading_series": "EQ",
+          "event_type": "isin_replacement",
+          "effective_date": "2021-10-08",
+          "announcement_date": "2021-09-29",
+          "availability_date": null,
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2021-10-08",
+              "description": "legacy/2021/10/cm08OCT2021bhav.csv.zip SHA256 705b381ac56c081a3f44a13f55980a0126634831b326953f2ddb77b71cb9e4d4",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2025-12-31",
+              "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "identity_evidence/nse/CML49759.pdf",
+              "url": "https://nsearchives.nseindia.com/content/circulars/CML49759.pdf",
+              "description": "AFFLE 5:1 stock split (INR 10->2) SHA256 f307c61311991c8073571222b3164d4c8eb7b6b84424b088832d777fb212748e",
+              "source_type": "official_pdf"
+            }
+          ],
+          "evidence_status": "observed_unverified",
+          "provenance": "reconciled_bhavcopy_EQ",
+          "corporate_event_date": "2021-10-07",
+          "date_type": "effective",
+          "event_verified": true,
+          "event_availability_proxy": "2021-09-29"
+        }
+      ],
+      "transitions": [
+        {
+          "security_id": "SEC_0042",
+          "predecessor_isin": "INE00WC01019",
+          "successor_isin": "INE00WC01027",
+          "effective_date": "2021-10-08",
+          "event_type": "isin_replacement",
+          "evidence_status": "unresolved",
+          "availability_date": null,
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2021-10-07",
+              "description": "legacy/2021/10/cm07OCT2021bhav.csv.zip SHA256 cfc9c574686bd97fb846ed703893a0643a9d53cd973ace41d513efd3d21e5efd",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2021-10-08",
+              "description": "legacy/2021/10/cm08OCT2021bhav.csv.zip SHA256 705b381ac56c081a3f44a13f55980a0126634831b326953f2ddb77b71cb9e4d4",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2025-12-31",
+              "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "identity_evidence/nse/CML49759.pdf",
+              "url": "https://nsearchives.nseindia.com/content/circulars/CML49759.pdf",
+              "description": "AFFLE 5:1 stock split (INR 10->2) SHA256 f307c61311991c8073571222b3164d4c8eb7b6b84424b088832d777fb212748e",
+              "source_type": "official_pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "security_id": "SEC_0052",
+      "universe_ticker": "NAVA",
+      "reason": "No authoritative ISIN linkage",
+      "mappings": [
+        {
+          "security_id": "SEC_0052",
+          "universe_ticker": "NAVA",
+          "exchange": "NSE",
+          "historical_symbol": "NBVENTURES",
+          "historical_isin": "INE725A01022",
+          "valid_from": "2021-01-01",
+          "valid_to": "2022-07-28",
+          "trading_series": "EQ",
+          "event_type": "initial_observation",
+          "effective_date": "2021-01-01",
+          "announcement_date": null,
+          "availability_date": "2021-01-01",
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2021-01-01",
+              "description": "legacy/2021/01/cm01JAN2021bhav.csv.zip SHA256 1650987c006502130ce503e333b7cd1a0f698736131bd4e609f5fd5ffb3c2eab",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2022-07-28",
+              "description": "legacy/2022/07/cm28JUL2022bhav.csv.zip SHA256 6efdacccfe775d2b21201eeb0e4531c0355de4d81b7eccdc170415bfd0dc36fe",
+              "source_type": "local_bhavcopy"
+            }
+          ],
+          "evidence_status": "observed_unverified",
+          "provenance": "reconciled_bhavcopy_EQ"
+        },
+        {
+          "security_id": "SEC_0052",
+          "universe_ticker": "NAVA",
+          "exchange": "NSE",
+          "historical_symbol": "NAVA",
+          "historical_isin": "INE725A01022",
+          "valid_from": "2022-07-29",
+          "valid_to": "2025-01-17",
+          "trading_series": "EQ",
+          "event_type": "symbol_rename",
+          "effective_date": "2022-07-29",
+          "announcement_date": "2022-07-25",
+          "availability_date": null,
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2022-07-29",
+              "description": "legacy/2022/07/cm29JUL2022bhav.csv.zip SHA256 7f00f0d28da46e6d0a9bf9c708b0360d1d5af5685879b815bb3f3066a235cd52",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2025-01-17",
+              "description": "udiff/2025/01/BhavCopy_NSE_CM_0_0_0_20250117_F_0000.csv.zip SHA256 a225896561a17c17c10f0697eeac1dab08b3b8dd4024c8b38ab991190ddd494d",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "identity_evidence/nse/CML53058.pdf",
+              "url": "https://nsearchives.nseindia.com/content/circulars/CML53058.pdf",
+              "description": "NBVENTURES -> NAVA SHA256 10680bbcfe2df972a3fbbaa0f3ce1a92bef2c5f75c67e92265eee67c5ad9e78f",
+              "source_type": "official_pdf"
+            }
+          ],
+          "evidence_status": "observed_unverified",
+          "provenance": "reconciled_bhavcopy_EQ",
+          "corporate_event_date": "2022-07-29",
+          "date_type": "effective",
+          "event_verified": true,
+          "event_availability_proxy": "2022-07-25"
+        },
+        {
+          "security_id": "SEC_0052",
+          "universe_ticker": "NAVA",
+          "exchange": "NSE",
+          "historical_symbol": "NAVA",
+          "historical_isin": "INE725A01030",
+          "valid_from": "2025-01-20",
+          "valid_to": "2025-12-31",
+          "trading_series": "EQ",
+          "event_type": "isin_replacement",
+          "effective_date": "2025-01-20",
+          "announcement_date": "2025-01-10",
+          "availability_date": null,
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2025-01-20",
+              "description": "udiff/2025/01/BhavCopy_NSE_CM_0_0_0_20250120_F_0000.csv.zip SHA256 ae02b4c79723949ee820c177920a3e20bb2e1964a93dea11c35d8fed89d04760",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2025-12-31",
+              "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "identity_evidence/nse/CML66079.pdf",
+              "url": "https://nsearchives.nseindia.com/content/circulars/CML66079.pdf",
+              "description": "NAVA 2:1 stock split (INR 2->1) SHA256 2a4a0c44a5c080ebd4088bf3358c5f8f43d193c7de24122ec0a067d95b2987ff",
+              "source_type": "official_pdf"
+            }
+          ],
+          "evidence_status": "observed_unverified",
+          "provenance": "reconciled_bhavcopy_EQ",
+          "corporate_event_date": "2025-01-20",
+          "date_type": "effective",
+          "event_verified": true,
+          "event_availability_proxy": "2025-01-10"
+        }
+      ],
+      "transitions": [
+        {
+          "security_id": "SEC_0052",
+          "predecessor_isin": "INE725A01022",
+          "successor_isin": "INE725A01030",
+          "effective_date": "2025-01-20",
+          "event_type": "isin_replacement",
+          "evidence_status": "unresolved",
+          "availability_date": null,
+          "evidence_refs": [
+            {
+              "source_id": "bhavcopy/manifest.json#2025-01-17",
+              "description": "udiff/2025/01/BhavCopy_NSE_CM_0_0_0_20250117_F_0000.csv.zip SHA256 a225896561a17c17c10f0697eeac1dab08b3b8dd4024c8b38ab991190ddd494d",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2025-01-20",
+              "description": "udiff/2025/01/BhavCopy_NSE_CM_0_0_0_20250120_F_0000.csv.zip SHA256 ae02b4c79723949ee820c177920a3e20bb2e1964a93dea11c35d8fed89d04760",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "bhavcopy/manifest.json#2025-12-31",
+              "description": "udiff/2025/12/BhavCopy_NSE_CM_0_0_0_20251231_F_0000.csv.zip SHA256 05a2124e2234fbfe6ed9f9e13293768b1270331980e6836d975adfda07c8b678",
+              "source_type": "local_bhavcopy"
+            },
+            {
+              "source_id": "identity_evidence/nse/CML66079.pdf",
+              "url": "https://nsearchives.nseindia.com/content/circulars/CML66079.pdf",
+              "description": "NAVA 2:1 stock split (INR 2->1) SHA256 2a4a0c44a5c080ebd4088bf3358c5f8f43d193c7de24122ec0a067d95b2987ff",
+              "source_type": "official_pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "be_only": {
+    "ATGL": {
+      "sessions": 178,
+      "span": "2021-06-09..2022-02-25"
+    },
+    "TECHNOE": {
+      "sessions": 63,
+      "span": "2024-06-07..2024-09-06"
+    },
+    "PFOCUS": {
+      "sessions": 116,
+      "span": "2021-04-27..2024-10-07"
+    },
+    "TRIDENT": {
+      "sessions": 61,
+      "span": "2022-01-21..2022-04-22"
+    },
+    "AFFLE": {
+      "sessions": 65,
+      "span": "2021-06-09..2021-09-09"
+    }
+  },
+  "excluded_concurrent_series": {
+    "AFFLE": {
+      "BL": "2022-10-03"
+    }
+  }
+}
