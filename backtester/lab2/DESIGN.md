@@ -1,6 +1,6 @@
 # Week 2 · Multi-stock replay design
 
-**Owner** Aryan Goyal · **Independent validator** Pending assignment
+**Owner** Aryan Goyal · **Independent validator** Saksham (proposed, review pending)
 **Scope** Week 2 Guide 01, six-day lab. This is the design for a separate Python replay command. The submission engine keeps its existing interface.
 
 ## One decision, one execution opportunity
@@ -28,7 +28,7 @@ Strategies generate weights separately. Manual, hold and crossover runs use the 
 
 ## Input and output contract
 
-Planned invocation from the lab directory with the supplied fixtures available.
+Invocation from the lab directory with the supplied fixtures available.
 
 ```text
 python replay.py prices.csv weights.csv 0.001 0
@@ -79,7 +79,7 @@ At the next open, subtract shares already held from each target to obtain the si
 | New cash | Old cash − signed filled quantity × fill price − fee |
 | New shares | Old shares + signed filled quantity |
 
-Keep full precision between fills. Use the guide’s 1e-10 tolerance for floating-point boundaries. Verify cash remains nonnegative within tolerance and holdings remain nonnegative integers. Reject material deficits. Skip zero fills and discard any unfilled remainder after this open.
+Keep full precision between fills. Use 1e-10 for share sizing. For cash subtraction, allow the larger of 1e-10 and two floating-point steps at the current balance. If the estimated purchase still exceeds cash, search for the largest affordable quantity by bisection. Verify cash remains nonnegative within tolerance and holdings remain nonnegative integers. Reject material deficits. Skip zero fills and discard any unfilled remainder after this open.
 
 In the cap case, ₹1,000 targets ten shares at ₹100. At ₹102 with a 0.1% fee, each costs ₹102.102. Nine fit and leave ₹81.082. The tenth is never retried.
 
@@ -94,7 +94,7 @@ In the cap case, ₹1,000 targets ten shares at ₹100. At ₹102 with a 0.1% fe
 
 ## Review criteria and scope
 
-The [worksheet](worksheet.csv) and [worked calculations](worksheet-notes.md) are the base-case checks. The following are expected results for the future implementation.
+The [worksheet](worksheet.csv) and [worked calculations](worksheet-notes.md) are the base-case checks. The following are regression checks.
 
 | Check | Expected observation |
 |---|---|
@@ -105,4 +105,4 @@ The [worksheet](worksheet.csv) and [worked calculations](worksheet-notes.md) are
 | Changed close | Raising A’s 8 January close from 95 to 130 may change closing equity and later signals. Earlier signals and fills through that morning stay identical. |
 | Additional exit test | After liquidation, several sessions without decisions leave cash constant and generate no fills. |
 
-The lab permits allocations above 20%, including the 100% cap exercise. The submission strategy’s 20% limit belongs to a different contract. Planned additions to the lab guide are strict date parsing, explicit rejection of nonfinite weights and preflight validation for clearer errors. No changes to the guide’s trading rules are planned.
+The lab permits allocations above 20%, including the 100% cap exercise. The submission strategy’s 20% limit belongs to a different contract. The loader adds strict date parsing, explicit rejection of nonfinite weights and preflight validation for clearer errors.
