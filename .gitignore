@@ -18,6 +18,7 @@ Zcontent/
 # Data & Raw Downloads (keep raw data out of git)
 data/raw/
 research/data/raw/
+research/data/processed/
 *.parquet
 *.sqlite
 *.db
