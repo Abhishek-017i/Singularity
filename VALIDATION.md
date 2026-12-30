@@ -21,3 +21,4 @@
 | Task ID | Builder | Independent Validator | Date | Commit SHA | Tests Performed | Results | Sign-off Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `0.5` | Abhishek | Saksham | YYYY-MM-DD | `<sha>` | `python -m pytest -q` | Pass | Pending |
+| `1C` (PR #5, raw pipeline) | Saksham | Abhishek | 2026-12-30 | `eb99982` | Ubuntu Python 3.10.22 GitHub CI (`568 passed, 53 subtests`); universe SHA-256; adjustment engine contract; incremental CLI, stale-parent & crash recovery; repo hygiene & raw/adjusted separation | Pass with documented limitations (`corporate_action_coverage = "unknown"`, `0` certified adjusted rows, `research_readiness = "not_ready"`, `AFFLE`/`NAVA`/`VBL` quarantined, `ATGL` strict PIT restrictions, survivorship bias, independent archive-to-Parquet cross-check not performed) | Approved for raw pipeline scope (no fabricated signature; formal full-dataset certification blocked pending corporate-action receipts) |

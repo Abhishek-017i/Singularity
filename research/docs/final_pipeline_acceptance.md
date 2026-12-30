@@ -17,8 +17,8 @@
 | Incremental daily update engine & offline CLI | `research/data_pipeline/incremental.py` | `plan`, `validate`, `dry-run`, `apply`, `status`, `verify`, `resume` | **PASS** |
 | Reproducibility & data provenance | Manifests, SHA-256 checksums, timestamp-free digests | Identical two-pass exports, deterministic `inc-<hash>` IDs | **PASS** |
 | Git hygiene | `.gitignore` (`research/data/raw/`, `research/data/processed/`) | Zero generated market data tracked; `exchange/README.md` untouched | **PASS** |
-| Python 3.10 runtime verification | `requirements.txt` (`pyarrow>=14.0.0`) | `PY310_AST_OK: 9` locally; actual Python 3.10 runtime pending CI | **PASS WITH LIMITATIONS** |
-| Independent human validation | Checklist below | Awaiting reviewer execution and sign-off | **PENDING INDEPENDENT VALIDATION** |
+| Python 3.10 runtime verification | `requirements.txt` (`pyarrow>=14.0.0`) | Ubuntu Python `3.10.22` GitHub CI passed (`568` tests, `53` subtests); local AST check `PY310_AST_OK: 9` | **PASS** |
+| Independent human validation | Record in Section 2 & `VALIDATION.md` | Approved by Abhishek (`2026-12-30`) for raw pipeline scope; independent historical archive-to-Parquet cross-check not performed | **PASS WITH LIMITATIONS** |
 
 ## 2. Independent Reviewer Validation Checklist (for Abhishek)
 
@@ -33,14 +33,28 @@
 9. [ ] Review survivorship bias (2025-snapshot universe) and point-in-time availability limitations.
 10. [ ] Record validation results and sign off below.
 
-- **Reviewer:** ______________________  **Date:** ______________  **Decision:** ________________
+### Recorded Independent Validation Outcome (`2026-12-30`, PR #5, Commit `eb99982`)
+
+Abhishek independently reviewed and approved the **raw historical data pipeline** on `2026-12-30` (recorded here as factual status without fabricating a handwritten signature):
+
+- Ubuntu Python `3.10.22` GitHub CI passed: **`568` tests and `53` subtests passed**.
+- Universe SHA-256 verified (`ae6c71323ce72b7e7357f23b20e834d72aa2fea46ec0051742d93d4efa0873a2`).
+- Adjustment engine contract reviewed and verified.
+- Incremental CLI, stale-parent protection, and crash recovery verified.
+- Repository hygiene and raw/adjusted separation verified.
+
+- **Reviewer:** Abhishek (recorded from PR #5 approval, `2026-12-30`; no fabricated signature)
+- **Scope Approved:** Raw, unadjusted pipeline only — **not** full certified adjusted historical dataset.
 
 ## 3. Known Limitations & Blockers
 
-- **Historical corporate-action coverage is `unknown`** (`0` accepted receipts); zero certified adjusted historical rows exist.
+- **Zero accepted corporate-action receipts:** `corporate_action_coverage = "unknown"`.
+- **Zero certified adjusted rows:** `certified_adjusted_rows = 0`.
+- **Research readiness remains `not_ready`** until verified corporate-action receipts are integrated and approved.
 - **Quarantined securities:** `AFFLE`, `NAVA`, and `VBL` remain excluded from validated raw price exports pending primary-source cross-ISIN closure.
+- **`ATGL` strict PIT restrictions:** `8` pre-rename `ADANIGAS` sessions resolved (`2021-01-01..2021-01-12`); `1,054` post-rename sessions remain blocked under strict PIT.
 - **Survivorship bias:** Universe selection is fixed at the configured constituent snapshot and is not dynamically rebalanced.
-- **Python 3.10 runtime:** Local environment runs Python `3.14.4` with `pyarrow==27.0.0` (`Requires-Python: >=3.11`). CI on Python `3.10` must verify installation and tests using `requirements.txt` (`pyarrow>=14.0.0`).
+- **Independent historical archive-to-Parquet cross-check not performed** by the reviewer (automated stdlib `zipfile`+`csv` reconciliation verified `125,912/125,912` rows locally).
 - **Mutation note (`incremental.py`):** `I05` (`if not val.ok:`) and `I06` (`if not norm.ok:`) are retained defense-in-depth guards around the same invalid-ZIP validation path (`normalize_archive_bytes()` invokes `validate_archive()` internally).
 
 ## 4. Key Setup & Verification Commands
