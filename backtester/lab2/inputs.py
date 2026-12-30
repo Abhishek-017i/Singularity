@@ -96,8 +96,8 @@ def _check_universe(path, day, rows, names):
         raise InputError(f"{path}: {day}: missing tickers {missing}, unexpected tickers {extra}")
 
 
-def load_inputs(prices, weights, fee=0.001, slippage=0.0) -> ReplayInputs:
-    """Load a complete fixed-universe lab replay. No output until all inputs pass."""
+def load_inputs(prices, weights=None, fee=0.001, slippage=0.0) -> ReplayInputs:
+    """Validate the fixed universe. Omit weights for price-only strategy input."""
     fee = _rate(fee, "fee")
     slippage = _rate(slippage, "slippage")
     bars = {}
@@ -116,7 +116,8 @@ def load_inputs(prices, weights, fee=0.001, slippage=0.0) -> ReplayInputs:
         _check_universe(prices, day, bars[day], names)
 
     decisions = {}
-    for day, ticker, row, where in _rows(weights, WEIGHT_FIELDS):
+    weight_rows = () if weights is None else _rows(weights, WEIGHT_FIELDS)
+    for day, ticker, row, where in weight_rows:
         if day not in bars:
             raise InputError(f"{where}: no prices for decision date")
         weight = _number(row["target_weight"], f"{where} target_weight")
