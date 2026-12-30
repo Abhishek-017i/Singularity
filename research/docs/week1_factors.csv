@@ -1,0 +1,16 @@
+ticker,symbol,ex_date,action,price_factor,volume_factor,status,file,csv_row
+VBL,VBL,2021-06-10,bonus,2/3,3/2,identity_hold,CA_2021.csv,400
+POWERGRID,POWERGRID,2021-07-29,bonus,3/4,4/3,candidate,CA_2021.csv,735
+AFFLE,AFFLE,2021-10-07,split,1/5,5,identity_hold,CA_2021.csv,2010
+SRF,SRF,2021-10-13,bonus,1/5,5,candidate,CA_2021.csv,2018
+VBL,VBL,2022-06-06,bonus,2/3,3/2,identity_hold,CA_2022.csv,447
+UNOMINDA,UNOMINDA,2022-07-07,bonus,1/2,2,alias_hold,CA_2022.csv,629
+GAIL,GAIL,2022-09-06,bonus,2/3,3/2,candidate,CA_2022.csv,1356
+NYKAA,NYKAA,2022-11-10,bonus,1/6,6,candidate,CA_2022.csv,2296
+VBL,VBL,2023-06-15,split,1/2,2,identity_hold,CA_2023.csv,527
+INDIAMART,INDIAMART,2023-06-21,bonus,1/2,2,candidate,CA_2023.csv,567
+POWERGRID,POWERGRID,2023-09-12,bonus,3/4,4/3,candidate,CA_2023.csv,1569
+BERGEPAINT,BERGEPAINT,2023-09-22,bonus,5/6,6/5,candidate,CA_2023.csv,2099
+VBL,VBL,2024-09-12,split,2/5,5/2,identity_hold,CA_2024.csv,1733
+NAVA,NAVA,2025-01-20,split,1/2,2,identity_hold,CA_2025.csv,22
+HDFCAMC,HDFCAMC,2025-11-26,bonus,1/2,2,candidate,CA_2025.csv,1890

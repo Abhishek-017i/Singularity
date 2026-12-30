@@ -54,5 +54,4 @@ price levels and cancellation scans one queue. Historical IDs accumulate for
 the life of the book. Networking, concurrency and portfolio accounting are
 outside this phase. The worksheet is a local prediction. Local official fixture
 comparison (7/7 byte-identical), custom fixture verification, and automated
-test/mutation/performance campaigns have passed. Independent human validation
-and Python 3.10 runtime verification in CI remain pending.
+test/mutation/performance campaigns have passed. The [validation log](../VALIDATION.md) records Abhishek’s approval of Lab 2 at commit 16e7213.

@@ -5,10 +5,11 @@ from pathlib import Path
 DATA_FILE = Path(__file__).with_name("lab_prices.csv")
 
 
-def run_backtest(csv_path: Path = DATA_FILE) -> None:
+def run_backtest(csv_path: Path = DATA_FILE, *, fee_rate: float = 0.001) -> None:
     cash = 1000.0
     shares = 0
-    fee_rate = 0.001
+    if not math.isfinite(fee_rate) or fee_rate < 0:
+        raise ValueError("Invalid fee rate")
     previous_close = None
     previous_date = None
 

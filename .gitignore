@@ -39,6 +39,8 @@ build/
 *.egg-info/
 *.exe
 actual.txt
+!/backtester/lab1/actual.txt
+!/backtester/lab1/nse_5day/actual.txt
 .hypothesis/
 .coverage
 .coverage.*
