@@ -5,7 +5,7 @@ from math import floor, isfinite
 from typing import Mapping
 
 from .inputs import TOLERANCE
-from .portfolio import Portfolio
+from .portfolio import Portfolio, cash_after_fill
 
 
 @dataclass(frozen=True)
@@ -30,13 +30,24 @@ class Execution:
     def _buy_quantity(self, requested: int, price: float, cash: float) -> int:
         unit_cost = price * (1 + self.fee_rate)
         if cash >= requested * unit_cost:
-            return requested
-        shares = min(requested, floor(cash / unit_cost + TOLERANCE))
+            shares = requested
+        else:
+            shares = min(requested, floor(cash / unit_cost + TOLERANCE))
         # Share-count tolerance can be too generous in currency units.
         # Check the same subtraction order as Portfolio.record_fill.
         notional = shares * price
-        if cash - notional - notional * self.fee_rate < -TOLERANCE:
-            shares -= 1
+        if cash_after_fill(cash, notional, notional * self.fee_rate) < 0:
+            # Above 2**53 shares, subtracting one can leave the same float.
+            # Search only when the initial estimate exceeds available cash.
+            low, high = 0, shares
+            while high - low > 1:
+                mid = (low + high) // 2
+                amount = mid * price
+                if cash_after_fill(cash, amount, amount * self.fee_rate) < 0:
+                    high = mid
+                else:
+                    low = mid
+            return low
         return shares
 
     def execute_open(self, account: Portfolio, day: date,

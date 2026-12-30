@@ -1,7 +1,7 @@
 """Week 2 portfolio accounting. Execution supplies actual fill prices and fees."""
 from dataclasses import dataclass
 from datetime import date
-from math import floor, fsum, isfinite
+from math import floor, fsum, isfinite, ulp
 from types import MappingProxyType
 from typing import Mapping
 
@@ -17,6 +17,14 @@ class Balance:
     equity: float
     # Includes theoretical last-day orders for the worksheet.
     next_orders: Mapping[str, int] | None
+
+
+def cash_after_fill(cash: float, notional: float, fee: float) -> float:
+    """Allow two floating-point steps for rounding at the account's scale."""
+    balance = cash - notional - fee
+    if -max(TOLERANCE, 2 * ulp(cash)) <= balance < 0:
+        return 0.0
+    return balance
 
 
 class Portfolio:
@@ -69,10 +77,10 @@ class Portfolio:
             raise ValueError("Fill does not match an outstanding order")
         if not isfinite(price) or price <= 0 or not isfinite(fee) or fee < 0:
             raise ValueError("Invalid fill price or fee")
-        remaining = self._cash - shares * price - fee
-        if not isfinite(remaining) or remaining < -TOLERANCE:
+        remaining = cash_after_fill(self._cash, shares * price, fee)
+        if not isfinite(remaining) or remaining < 0:
             raise ValueError("Invalid cash balance after fill")
-        self._cash = max(0.0, remaining)
+        self._cash = remaining
         self._held[ticker] += shares
         self._fees += fee
         del self._orders[ticker]
