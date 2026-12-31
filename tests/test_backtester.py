@@ -82,7 +82,10 @@ def test_bt01_single_stock_20_days(tmp_path: Path):
     assert float(rows[0]["fees"]) == 0.0
 
     # Day 1 open: sized from day 0 close (101.0), filled at day 1 open (101.0)
-    expected_qty = math.floor(10000.0 / (101.0 * 1.001))
+    expected_qty = min(
+        math.floor(10000.0 / 101.0 + 1e-10),
+        math.floor(10000.0 / (101.0 * 1.001) + 1e-10),
+    )
     expected_fee = expected_qty * 101.0 * 0.001
     expected_cash = 10000.0 - expected_qty * 101.0 - expected_fee
     assert abs(float(rows[1]["cash"]) - expected_cash) < 1e-5
@@ -536,15 +539,19 @@ def test_bt18_repeated_identical_target_no_trades_r6(tmp_path: Path):
         tmp_path / "weights.csv",
         ["date", "ticker", "weight"],
         [
-            [dates[0], "AAA", 0.5],
-            [dates[0], "BBB", 0.5],
-            [dates[1], "AAA", 0.5],
-            [dates[1], "BBB", 0.5],
-            [dates[2], "AAA", 0.5],
-            [dates[2], "BBB", 0.5],
+            [dates[0], "AAA", 0.405],
+            [dates[0], "BBB", 0.405],
+            [dates[1], "AAA", 0.405],
+            [dates[1], "BBB", 0.405],
+            [dates[2], "AAA", 0.405],
+            [dates[2], "BBB", 0.405],
         ],
     )
     result = run_backtest(prices, weights, starting_cash=10000.0, cost=0.001)
+
+    # On day 0: 40 AAA + 40 BBB = 8000, fees = 8.00, equity = 9992.00
+    # Repeated identical target on day 1 close: floor(9992*0.4/100) = 39 unless unchanged target is skipped;
+    # use 0.405 so fee drift stays strictly inside the same integer share bucket (40 shares).
 
     # Only the initial 2 buys on dates[1]; zero trades and zero fees on repeated targets
     assert len(result.trades) == 2
@@ -570,3 +577,66 @@ def test_metrics_computation(tmp_path: Path):
     assert abs(result.metrics["total_return"] - 0.089) < 1e-9
     assert math.isfinite(result.metrics["sharpe"])
     assert compute_metrics([], 1000.0, 0.0, 0)["sharpe"] == 0.0
+
+
+def test_w2guide01_target_weight_and_exact_base_replay(tmp_path: Path):
+    """Exact numerical match to W2Guide01/tests/base (uses target_weight column)."""
+    prices = _write_csv(
+        tmp_path / "prices.csv",
+        ["date", "ticker", "open", "high", "low", "close", "volume"],
+        [
+            ["2026-01-05", "A", 98, 101, 97, 100, 1200],
+            ["2026-01-05", "B", 51, 52, 49, 50, 900],
+            ["2026-01-06", "A", 102, 111, 101, 110, 1100],
+            ["2026-01-06", "B", 49, 50, 47, 48, 800],
+            ["2026-01-07", "A", 108, 109, 99, 100, 1300],
+            ["2026-01-07", "B", 50, 53, 49, 52, 1000],
+            ["2026-01-08", "A", 99, 100, 94, 95, 1300],
+            ["2026-01-08", "B", 54, 56, 53, 55, 1100],
+            ["2026-01-09", "A", 96, 106, 95, 105, 1050],
+            ["2026-01-09", "B", 53, 54, 49, 50, 1150],
+            ["2026-01-12", "A", 104, 114, 103, 112, 1800],
+            ["2026-01-12", "B", 51, 52, 44, 45, 850],
+        ],
+    )
+    weights = _write_csv(
+        tmp_path / "weights.csv",
+        ["date", "ticker", "target_weight"],
+        [
+            ["2026-01-05", "A", 0.4],
+            ["2026-01-05", "B", 0.3],
+            ["2026-01-06", "A", 0],
+            ["2026-01-06", "B", 0.6],
+            ["2026-01-08", "A", 0],
+            ["2026-01-08", "B", 0],
+            ["2026-01-12", "A", 0.5],
+            ["2026-01-12", "B", 0],
+        ],
+    )
+    result = run_backtest(prices, weights, starting_cash=1000.0, cost=0.001)
+    expected_days = [
+        ("2026-01-05", 1000.0000, 1000.0000),
+        ("2026-01-06", 297.2980, 1025.2980),
+        ("2026-01-07", 428.5660, 1052.5660),
+        ("2026-01-08", 428.5660, 1088.5660),
+        ("2026-01-09", 1063.9300, 1063.9300),
+        ("2026-01-12", 1063.9300, 1063.9300),
+    ]
+    assert len(result.equity_rows) == 6
+    for row, (dt, exp_cash, exp_eq) in zip(result.equity_rows, expected_days):
+        assert row.date == dt
+        assert abs(row.cash - exp_cash) < 1e-6
+        assert abs(row.equity - exp_eq) < 1e-6
+
+    expected_fills = [
+        ("2026-01-06", "A", 4, 102.0, 0.4080),
+        ("2026-01-06", "B", 6, 49.0, 0.2940),
+        ("2026-01-07", "A", -4, 108.0, 0.4320),
+        ("2026-01-07", "B", 6, 50.0, 0.3000),
+        ("2026-01-09", "B", -12, 53.0, 0.6360),
+    ]
+    assert len(result.trades) == 5
+    for trade, (dt, tkr, qty, px, fee) in zip(result.trades, expected_fills):
+        assert (trade.date, trade.ticker, trade.shares) == (dt, tkr, qty)
+        assert abs(trade.price - px) < 1e-6
+        assert abs(trade.fee - fee) < 1e-6

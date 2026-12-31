@@ -143,10 +143,14 @@ def load_weights(weights_path: Path) -> Dict[str, Dict[str, float]]:
         if reader.fieldnames is None:
             return {}
         headers = [h.strip() for h in reader.fieldnames]
-        required = {"date", "ticker", "weight"}
-        missing = required - set(headers)
-        if missing:
-            raise ValueError(f"Weights CSV missing required columns: {sorted(missing)}")
+        if "date" not in headers or "ticker" not in headers:
+            raise ValueError("Weights CSV missing required columns: 'date' and 'ticker'")
+        if "target_weight" in headers:
+            weight_col = "target_weight"
+        elif "weight" in headers:
+            weight_col = "weight"
+        else:
+            raise ValueError("Weights CSV missing required column: 'target_weight' (or 'weight')")
 
         for raw_row in reader:
             row = {k.strip(): (v.strip() if v is not None else "") for k, v in raw_row.items() if k is not None}
@@ -155,7 +159,7 @@ def load_weights(weights_path: Path) -> Dict[str, Dict[str, float]]:
             if not date or not ticker or ticker.lower() == "nan":
                 continue
 
-            weight = _parse_finite(row.get("weight"))
+            weight = _parse_finite(row.get(weight_col))
             if weight is None:
                 continue
             if weight < 0.0:
@@ -197,14 +201,9 @@ def _compute_pending_orders(
             continue
 
         target_value = equity * w
-        if target_value > curr_qty * ref_price:
-            # Buying: account for per-side fee so we don't over-order into cash deficit
-            target_qty = math.floor(target_value / (ref_price * (1.0 + cost)))
-        else:
-            target_qty = math.floor(target_value / ref_price)
-
-        if target_qty * ref_price > target_value + 1e-12:
-            target_qty -= 1
+        # Match W2Guide01 reference/replay.py: size at signal close without fee division;
+        # cash affordability (including fee) is enforced at next day's open fill.
+        target_qty = math.floor(target_value / ref_price + 1e-10)
         if target_qty < 0:
             target_qty = 0
 
@@ -351,7 +350,7 @@ def run_backtest(
                 if unit_cost <= 0.0 or cash <= 0.0:
                     continue
 
-                max_affordable = math.floor(cash / unit_cost)
+                max_affordable = math.floor(cash / unit_cost + 1e-10)
                 while max_affordable > 0 and max_affordable * unit_cost > cash + 1e-12:
                     max_affordable -= 1
 
