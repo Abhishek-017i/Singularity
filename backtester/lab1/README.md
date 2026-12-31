@@ -31,3 +31,4 @@ open and pay 0.1% per side. See the [saved ledger](nse_5day/actual.txt).
 1. On 30 Dec 2026 the stock had its largest close-to-close move, down ₹38.30 from ₹2,470.70 to ₹2,432.40 (−1.55%). We had already sold at the open.
 2. The account's largest daily move was a ₹67.21 loss on 24 Dec 2026. Two shares fell from the ₹2,506 buy price to ₹2,474.90 by the close, costing ₹62.20 plus the entry fee.
 3. Fees on 24 and 30 Dec totalled ₹5.012 + ₹4.9662 = ₹9.9782, displayed as ₹9.98. Final equity was ₹10,000 + 2 × (₹2,483.10 − ₹2,506) − ₹9.9782 = ₹9,944.22 after rounding.
+
