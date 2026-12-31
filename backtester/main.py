@@ -423,26 +423,13 @@ def run_backtest(
 
 
 def write_equity_csv(out_path: Path, equity_rows: List[EquityRow]) -> None:
-    """Write equity curve CSV with deterministic formatting and LF line endings."""
+    """Write equity curve CSV with exact Contract 1 header (date,equity) and LF endings."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(
-            ["date", "equity", "cash", "fees", "holdings_value", "turnover", "daily_return", "drawdown"]
-        )
+        writer.writerow(["date", "equity"])
         for row in equity_rows:
-            writer.writerow(
-                [
-                    row.date,
-                    f"{row.equity:.6f}",
-                    f"{row.cash:.6f}",
-                    f"{row.fees:.6f}",
-                    f"{row.holdings_value:.6f}",
-                    f"{row.turnover:.6f}",
-                    f"{row.daily_return:.8f}",
-                    f"{row.drawdown:.8f}",
-                ]
-            )
+            writer.writerow([row.date, f"{row.equity:.6f}"])
 
 
 def main(argv: Optional[List[str]] = None) -> int:

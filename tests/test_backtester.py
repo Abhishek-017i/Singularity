@@ -74,12 +74,11 @@ def test_bt01_single_stock_20_days(tmp_path: Path):
 
     assert main(["--prices", str(prices), "--weights", str(weights), "--cash", "10000", "--cost", "0.001", "--out", str(out)]) == 0
     rows = _read_out(out)
+    assert list(rows[0].keys()) == ["date", "equity"]
     assert len(rows) == 20
 
     # Day 0: signal generated at close, NO fill yet
     assert float(rows[0]["equity"]) == 10000.0
-    assert float(rows[0]["cash"]) == 10000.0
-    assert float(rows[0]["fees"]) == 0.0
 
     # Day 1 open: sized from day 0 close (101.0), filled at day 1 open (101.0)
     expected_qty = min(
@@ -88,13 +87,15 @@ def test_bt01_single_stock_20_days(tmp_path: Path):
     )
     expected_fee = expected_qty * 101.0 * 0.001
     expected_cash = 10000.0 - expected_qty * 101.0 - expected_fee
-    assert abs(float(rows[1]["cash"]) - expected_cash) < 1e-5
-    assert abs(float(rows[1]["fees"]) - expected_fee) < 1e-5
     assert abs(float(rows[1]["equity"]) - (expected_cash + expected_qty * closes[1])) < 1e-5
 
     # Day 19 close: no further trades
     assert abs(float(rows[-1]["equity"]) - (expected_cash + expected_qty * closes[-1])) < 1e-5
-    assert sum(float(r["fees"]) for r in rows[2:]) == 0.0
+
+    result = run_backtest(prices, weights, starting_cash=10000.0, cost=0.001)
+    assert abs(result.equity_rows[1].cash - expected_cash) < 1e-5
+    assert abs(result.equity_rows[1].fees - expected_fee) < 1e-5
+    assert sum(r.fees for r in result.equity_rows[2:]) == 0.0
 
 
 def test_bt02_flat_zero_position_unchanged_cash(tmp_path: Path):
@@ -113,12 +114,10 @@ def test_bt02_flat_zero_position_unchanged_cash(tmp_path: Path):
 
     assert main(["--prices", str(prices), "--weights", str(weights), "--cash", "50000", "--cost", "0.001", "--out", str(out)]) == 0
     rows = _read_out(out)
+    assert list(rows[0].keys()) == ["date", "equity"]
     assert len(rows) == 10
     for r in rows:
         assert float(r["equity"]) == 50000.0
-        assert float(r["cash"]) == 50000.0
-        assert float(r["fees"]) == 0.0
-        assert float(r["drawdown"]) == 0.0
 
 
 def test_bt03_round_trip_fees_both_sides(tmp_path: Path):
@@ -501,9 +500,9 @@ def test_bt16_stress_test_performance_and_combined_rules(tmp_path: Path):
     assert elapsed < 60.0, f"BT-16 took too long: {elapsed:.2f}s"
 
     rows = _read_out(out)
+    assert list(rows[0].keys()) == ["date", "equity"]
     assert len(rows) == 1250
     for r in rows:
-        assert float(r["cash"]) >= -1e-9
         assert math.isfinite(float(r["equity"]))
 
 
