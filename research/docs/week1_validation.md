@@ -46,3 +46,34 @@ One bonus share per existing share doubles the share count. The [25 November NSE
 [20 comparisons](week1_comparison.csv) passed on 30 December 2025. The repository normalized the NSE BhavCopy ZIP and matched EQ rows by ticker and ISIN. Each open, high, low and close differed from Yahoo by less than ₹0.005 and volume matched exactly. This sample covers one session.
 
 Run `python -m research.week1_check FOLDER` with the original 30 December 2025 NSE UDiFF ZIP named bhav.zip and Yahoo daily chart responses named TICKER.json in that folder. Five-year corporate action coverage and independent team approval remain pending.
+
+---
+
+## Independent Limited-Scope Validation Approval (Task 1C.7)
+
+- **Validator:** Saksham Keshvani (authorized on 2027-01-01)
+- **Reviewed commit:** `511b2b649d27f70e95e3b592daf38987f36be472` (`origin/main`)
+- **Team scope agreement:** Abhishek, Aryan, and Saksham agreed to accept the **57-stock retrospective bonus-adjusted dataset** as the **limited Week 1 checkpoint scope** — **not** full production/point-in-time certification.
+
+### Independently Verified Evidence
+
+- **Dataset integrity:** `57` stocks and `63,483` rows verified; frozen raw export SHA-256 hashes match (`prices_retrospective_raw.parquet`: `b1135165...e4a9`, `prices_retrospective_raw.csv`: `0e10d44f...40eb`).
+- **Bonus adjustments:** `4,400` rescaled rows verified across **9 bonuses for 8 tickers** (`same_isin=True` on all 9):
+  - `POWERGRID` (`2021-07-29`, `3/4`; `2023-09-12`, `3/4`; cumulative pre-`2021-07-29` price factor **`9/16`**)
+  - `SRF` (`2021-10-13`, `1/5`), `UNOMINDA`/`MINDAIND` (`2022-07-07`, `1/2`), `GAIL` (`2022-09-06`, `2/3`), `NYKAA` (`2022-11-10`, `1/6`), `INDIAMART` (`2023-06-21`, `1/2`), `BERGEPAINT` (`2023-09-22`, `5/6`), `HDFCAMC` (`2025-11-26`, `1/2`; `₹5,336.50 → ₹2,668.25`, ex-date close `₹2,679.00`, `+0.40%`).
+- **Multi-year random Yahoo Finance check (`seed=42`, 4/year across 2021–2025, 20 distinct tickers):** Recorded in [week1_seed42_20row_validation.csv](week1_seed42_20row_validation.csv). Close-price comparisons: **20/20 passed** (max `|Δ close|` = **`₹0.0008`** on `PAGEIND` `2021-02-26`). Volume comparisons: **20/20 exact matches (`Δ volume = 0`)**, including bonus-adjusted `INDIAMART` (`2022-05-02`, `mult=1/2`) and `HDFCAMC` (`2025-05-29`, `mult=1/2`).
+- **Stock split arithmetic (`NAVA` 2:1, `₹2 → ₹1`, ex-date `2025-01-20`, from local NSE UDiFF BhavCopy ZIPs):** `2025-01-17` (`INE725A01022`, close `₹867.70`, vol `262,858`) → adjusted (`price × 1/2`, `vol × 2`) `₹433.85`, `525,716`; `2025-01-20` (`INE725A01030`, close `₹436.75`, vol `162,962`); raw return `-49.67%` → adjusted return **`+0.67%`**.
+- **Prior upstream approval:** Raw historical data pipeline previously approved independently by Abhishek (`2026-12-30`, PR #5).
+
+### Mandatory Limitations & Known Issues
+
+- **`AFFLE`, `NAVA`, and `VBL` remain quarantined** (excluded from validated raw and retrospective exports).
+- **`NAVA` split arithmetic does not establish authoritative cross-ISIN continuity** (`INE725A01022 → INE725A01030` remains quarantined pending primary-source closure).
+- **Retrospective only:** The 57-stock bonus-adjusted dataset is **not** point-in-time certified.
+- **Annual source exports unavailable locally:** Original `CA_2021..CA_2025.csv` files were not present in the local workspace during this validation.
+- **Production pipeline status unchanged:** `corporate_action_coverage = "unknown"`, **`0` accepted corporate-action receipts**, **`0` certified adjusted rows**, `research_readiness = "not_ready"`.
+- **Yahoo comparison scope:** The 20-row `seed=42` comparison covers **close prices and volumes** (not every OHLC field).
+- **Full corporate-action certification remains deferred.**
+- **Known code limitation (`research/week1_actions.py:70`):** `m["valid_from"] <= day.isoformat() <= m["valid_to"]` assumes `valid_to` is never `None` (safe on the 2021–2025 config, would raise `TypeError` on open-ended future intervals).
+
+- **Decision:** **Approved for limited Week 1 checkpoint scope only** — Saksham Keshvani, `2027-01-01`.
