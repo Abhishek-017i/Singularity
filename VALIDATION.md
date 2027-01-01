@@ -11,10 +11,10 @@
 
 ## Week 1 — Deliverables
 
-[Lab 1 outputs and calculations](backtester/lab1/README.md) are saved. Final validator approval is pending.
+[Lab 1 outputs and calculations](backtester/lab1/README.md) are saved and independently approved by Saksham Keshvani (with documented `TCS.NS` provenance limitation).
 [Data review](research/docs/week1_validation.md) records 20 price comparisons, a worked bonus and five annual exports. The 57-stock retrospective research copy is ready for review. Three histories and production certification remain outstanding.
 
-- [ ] **Lab 1 (`backtester/lab1/`):** Tests A–E + Bug E fix + own 5-day NSE stock check
+- [x] **Lab 1 (`backtester/lab1/`):** Tests A–E + Bug E fix + own 5-day NSE stock check
 - [x] **Lab 2 (`exchange/`):** `worksheet.csv`, `DESIGN.md`, seven reported official fixture checks + `my_test/`
 - [ ] **Data Pipeline (`data/`):** 50+ stocks, splits/bonuses adjusted, 1 worked by hand, 20 rows cross-checked vs Yahoo Finance, sanity checks logged
 
@@ -26,3 +26,4 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `0.5` | Abhishek | Saksham | YYYY-MM-DD | `<sha>` | `python -m pytest -q` | Pass | Pending |
 | `1B.1–1B.6` | Saksham | Abhishek | 2026-12-26 | `16e7213` | `python -m pytest -q` + decoupling & docs check | 346 passed | Approved |
+| `1A.6` | Abhishek | Saksham Keshvani | 2027-01-01 | `511b2b6` | Official fixture, Break-Tests A–E (5/5), independent `Decimal` `TCS.NS` reconstruction, determinism, README findings | Exact match (`₹9,944.2218` final equity, `₹9.9782` fees, 0 discrepancies); provenance note: original download provider not recorded / raw file unavailable locally (PR #8 Yahoo/NSE checks not re-run) | Approved |
