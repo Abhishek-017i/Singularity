@@ -295,9 +295,10 @@ def run_backtest(
         effective_weights[mapped_date] = weights_by_date[wd]
 
     cash = float(starting_cash)
-    positions: Dict[str, int] = {}
+    positions: Dict[str, float] = {}
     last_close: Dict[str, float] = {}
-    pending_orders: Dict[str, int] = {}
+    pending_targets: Optional[Tuple[Dict[str, float], float]] = None
+    last_applied_targets: Optional[Dict[str, float]] = None
 
     equity_rows: List[EquityRow] = []
     trades: List[TradeRecord] = []
@@ -311,28 +312,59 @@ def run_backtest(
         day_fees = 0.0
         day_notional = 0.0
 
-        # 1. At open: execute pending orders (sells first, then buys; sorted by ticker)
-        if pending_orders:
-            sells = sorted((t, q) for t, q in pending_orders.items() if q < 0)
-            buys = sorted((t, q) for t, q in pending_orders.items() if q > 0)
+        # 1. At open: execute pending target weights using exact fractional shares (no look-ahead).
+        #    target_value = signal_equity * target_weight; delta_value = target_value - shares * open[t].
+        #    Sells execute first, then buys; tickers in deterministic A-Z order.
+        if pending_targets is not None:
+            target_w, _signal_equity = pending_targets
+            # Portfolio value at execution open (uses last_close if a held ticker is halted)
+            open_equity = cash
+            for t_held, q_held in positions.items():
+                p_pair = day_prices.get(t_held)
+                mark_open = p_pair[0] if p_pair is not None else last_close.get(t_held, 0.0)
+                open_equity += q_held * mark_open
 
-            for ticker, delta in sells:
+            universe = sorted(set(positions.keys()) | set(target_w.keys()))
+            sells: List[Tuple[str, float, float]] = []
+            buys: List[Tuple[str, float, float]] = []
+
+            for ticker in universe:
                 price_pair = day_prices.get(ticker)
                 if price_pair is None:
                     # R7: missing/halted ticker on open -> skip trade
                     continue
                 open_p = price_pair[0]
-                held = positions.get(ticker, 0)
-                qty = min(-delta, held)
-                if qty <= 0:
-                    continue
+                w = target_w.get(ticker, 0.0)
+                held = positions.get(ticker, 0.0)
+                if w == 0.0:
+                    if held <= 0.0:
+                        continue
+                    delta_value = -held * open_p
+                else:
+                    # Late listing: only trade tickers that already had a price by signal date
+                    if ticker not in last_close:
+                        continue
+                    target_value = open_equity * w
+                    delta_value = target_value - held * open_p
 
+                if abs(delta_value) <= 1e-12:
+                    continue
+                if delta_value < 0.0:
+                    sells.append((ticker, delta_value, open_p))
+                else:
+                    buys.append((ticker, delta_value, open_p))
+
+            for ticker, delta_value, open_p in sells:
+                held = positions.get(ticker, 0.0)
+                qty = min(-delta_value / open_p, held)
+                if qty <= 0.0:
+                    continue
                 notional = qty * open_p
                 fee = notional * cost
                 cash += notional - fee
                 new_qty = held - qty
-                if new_qty == 0:
-                    del positions[ticker]
+                if new_qty <= 1e-12:
+                    positions.pop(ticker, None)
                 else:
                     positions[ticker] = new_qty
 
@@ -340,36 +372,20 @@ def run_backtest(
                 day_notional += notional
                 trades.append(TradeRecord(date, ticker, -qty, open_p, notional, fee))
 
-            for ticker, delta in buys:
-                price_pair = day_prices.get(ticker)
-                if price_pair is None:
-                    # R7: missing/halted ticker on open -> skip trade
+            for ticker, delta_value, open_p in buys:
+                qty = delta_value / open_p
+                if qty <= 0.0:
                     continue
-                open_p = price_pair[0]
-                unit_cost = open_p * (1.0 + cost)
-                if unit_cost <= 0.0 or cash <= 0.0:
-                    continue
-
-                max_affordable = math.floor(cash / unit_cost + 1e-10)
-                while max_affordable > 0 and max_affordable * unit_cost > cash + 1e-12:
-                    max_affordable -= 1
-
-                qty = min(delta, max_affordable)
-                if qty <= 0:
-                    continue
-
                 notional = qty * open_p
                 fee = notional * cost
                 cash -= notional + fee
-                if -1e-12 < cash < 0.0:
-                    cash = 0.0
-                positions[ticker] = positions.get(ticker, 0) + qty
+                positions[ticker] = positions.get(ticker, 0.0) + qty
 
                 day_fees += fee
                 day_notional += notional
                 trades.append(TradeRecord(date, ticker, qty, open_p, notional, fee))
 
-            pending_orders = {}
+            pending_targets = None
 
         total_fees += day_fees
 
@@ -408,15 +424,14 @@ def run_backtest(
         )
         prev_equity = equity
 
-        # 3. At close: generate orders for next trading day's open (R8: skip on final day)
+        # 3. At close: schedule target weights for next trading day's open (R8: skip on final day)
         if idx < last_idx and date in effective_weights:
-            pending_orders = _compute_pending_orders(
-                target_weights=effective_weights[date],
-                positions=positions,
-                last_close=last_close,
-                equity=equity,
-                cost=cost,
-            )
+            norm_w = {k: v for k, v in effective_weights[date].items() if v != 0.0}
+            if last_applied_targets is not None and norm_w == last_applied_targets:
+                # R6: repeated identical target -> no trades and no cost the second time
+                continue
+            pending_targets = (dict(effective_weights[date]), equity)
+            last_applied_targets = norm_w
 
     metrics = compute_metrics(equity_rows, starting_cash, total_fees, len(trades))
     return BacktestResult(equity_rows=equity_rows, trades=trades, metrics=metrics)
