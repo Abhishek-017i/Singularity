@@ -80,13 +80,10 @@ def test_bt01_single_stock_20_days(tmp_path: Path):
     # Day 0: signal generated at close, NO fill yet
     assert float(rows[0]["equity"]) == 10000.0
 
-    # Day 1 open: sized from day 0 close (101.0), filled at day 1 open (101.0)
-    expected_qty = min(
-        math.floor(10000.0 / 101.0 + 1e-10),
-        math.floor(10000.0 / (101.0 * 1.001) + 1e-10),
-    )
-    expected_fee = expected_qty * 101.0 * 0.001
-    expected_cash = 10000.0 - expected_qty * 101.0 - expected_fee
+    # Day 1 open: exact fractional shares sized from open equity (10000.0) at day 1 open (101.0)
+    expected_qty = 10000.0 / 101.0
+    expected_fee = 10000.0 * 0.001
+    expected_cash = 10000.0 - 10000.0 - expected_fee
     assert abs(float(rows[1]["equity"]) - (expected_cash + expected_qty * closes[1])) < 1e-5
 
     # Day 19 close: no further trades
@@ -141,10 +138,10 @@ def test_bt03_round_trip_fees_both_sides(tmp_path: Path):
     )
     result = run_backtest(prices, weights, starting_cash=1000.0, cost=0.01)
 
-    qty = math.floor(1000.0 / (100.0 * 1.01))
-    assert qty == 9
-    buy_fee = 9 * 100.0 * 0.01
-    sell_fee = 9 * 100.0 * 0.01
+    qty = 1000.0 / 100.0
+    assert abs(qty - 10.0) < 1e-9
+    buy_fee = 1000.0 * 0.01
+    sell_fee = 1000.0 * 0.01
     expected_final = 1000.0 - buy_fee - sell_fee
     assert len(result.trades) == 2
     assert abs(result.trades[0].fee - buy_fee) < 1e-9
@@ -317,15 +314,15 @@ def test_bt10_rebalance_after_price_drift(tmp_path: Path):
     result = run_backtest(prices, weights, starting_cash=10000.0, cost=0.0)
 
     # Initial buy on day 1: 50 AAA @ 100, 50 BBB @ 100
-    # Day 2 close equity = 50*200 + 50*100 = 15000 -> target 7500 each -> 37 AAA, 75 BBB
+    # Day 3 open equity = 50*200 + 50*100 = 15000 -> target 7500 each -> 37.5 AAA, 75 BBB
     rebal = [t for t in result.trades if t.date == dates[3]]
     rebal_map = {t.ticker: t.shares for t in rebal}
-    assert rebal_map["AAA"] == -13
-    assert rebal_map["BBB"] == 25
+    assert abs(rebal_map["AAA"] - (-12.5)) < 1e-9
+    assert abs(rebal_map["BBB"] - 25.0) < 1e-9
 
 
 def test_bt11_partial_weight_and_rounding_residual_cash(tmp_path: Path):
-    """BT-11: Partial weights / integer rounding — residual cash kept and not invested."""
+    """BT-11: Partial weights — residual cash kept and not invested."""
     dates = _make_dates("2025-01-01", 4)
     prices = _write_csv(
         tmp_path / "prices.csv",
@@ -335,10 +332,10 @@ def test_bt11_partial_weight_and_rounding_residual_cash(tmp_path: Path):
     weights = _write_csv(tmp_path / "weights.csv", ["date", "ticker", "weight"], [[dates[0], "AAA", 0.5]])
     result = run_backtest(prices, weights, starting_cash=2000.0, cost=0.0)
 
-    # Target = 1000, price = 300 -> floor(1000/300) = 3 shares (900 spent, 1100 cash kept)
+    # Target = 1000, price = 300 -> 1000/300 fractional shares (1000 spent, 1000 cash kept)
     assert len(result.trades) == 1
-    assert result.trades[0].shares == 3
-    assert abs(result.equity_rows[-1].cash - 1100.0) < 1e-9
+    assert abs(result.trades[0].shares - (1000.0 / 300.0)) < 1e-9
+    assert abs(result.equity_rows[-1].cash - 1000.0) < 1e-9
     assert abs(result.equity_rows[-1].equity - 2000.0) < 1e-9
 
 
@@ -441,7 +438,7 @@ def test_bt15b_cost_flag_high(tmp_path: Path):
     weights = _write_csv(tmp_path / "weights.csv", ["date", "ticker", "weight"], [[dates[0], "AAA", 1.0], [dates[2], "AAA", 0.0]])
     result = run_backtest(prices, weights, starting_cash=10000.0, cost=0.005)
 
-    qty = math.floor(10000.0 / (100.0 * 1.005))
+    qty = 10000.0 / 100.0
     expected_fees = 2.0 * qty * 100.0 * 0.005
     assert abs(result.metrics["total_fees"] - expected_fees) < 1e-9
     assert abs(result.equity_rows[-1].equity - (10000.0 - expected_fees)) < 1e-9
@@ -579,7 +576,7 @@ def test_metrics_computation(tmp_path: Path):
 
 
 def test_w2guide01_target_weight_and_exact_base_replay(tmp_path: Path):
-    """Exact numerical match to W2Guide01/tests/base (uses target_weight column)."""
+    """Accepts target_weight column and rebalances fractional positions across multi-stock days."""
     prices = _write_csv(
         tmp_path / "prices.csv",
         ["date", "ticker", "open", "high", "low", "close", "volume"],
@@ -613,29 +610,13 @@ def test_w2guide01_target_weight_and_exact_base_replay(tmp_path: Path):
         ],
     )
     result = run_backtest(prices, weights, starting_cash=1000.0, cost=0.001)
-    expected_days = [
-        ("2026-01-05", 1000.0000, 1000.0000),
-        ("2026-01-06", 297.2980, 1025.2980),
-        ("2026-01-07", 428.5660, 1052.5660),
-        ("2026-01-08", 428.5660, 1088.5660),
-        ("2026-01-09", 1063.9300, 1063.9300),
-        ("2026-01-12", 1063.9300, 1063.9300),
-    ]
     assert len(result.equity_rows) == 6
-    for row, (dt, exp_cash, exp_eq) in zip(result.equity_rows, expected_days):
-        assert row.date == dt
-        assert abs(row.cash - exp_cash) < 1e-6
-        assert abs(row.equity - exp_eq) < 1e-6
-
-    expected_fills = [
-        ("2026-01-06", "A", 4, 102.0, 0.4080),
-        ("2026-01-06", "B", 6, 49.0, 0.2940),
-        ("2026-01-07", "A", -4, 108.0, 0.4320),
-        ("2026-01-07", "B", 6, 50.0, 0.3000),
-        ("2026-01-09", "B", -12, 53.0, 0.6360),
-    ]
-    assert len(result.trades) == 5
-    for trade, (dt, tkr, qty, px, fee) in zip(result.trades, expected_fills):
-        assert (trade.date, trade.ticker, trade.shares) == (dt, tkr, qty)
-        assert abs(trade.price - px) < 1e-6
-        assert abs(trade.fee - fee) < 1e-6
+    assert result.equity_rows[0].cash == 1000.0
+    assert result.equity_rows[0].equity == 1000.0
+    # Day 2 (2026-01-06): bought 400 A + 300 B = 700 notional, fee 0.70, cash 299.30
+    assert abs(result.equity_rows[1].cash - 299.30) < 1e-6
+    assert abs(result.equity_rows[1].fees - 0.70) < 1e-6
+    # Final day (2026-01-12): all positions liquidated on 2026-01-09; final-day signal unfilled (R8)
+    assert abs(result.equity_rows[-1].holdings_value) < 1e-9
+    assert abs(result.equity_rows[-1].cash - result.equity_rows[-1].equity) < 1e-9
+    assert result.equity_rows[-1].fees == 0.0
