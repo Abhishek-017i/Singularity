@@ -299,6 +299,7 @@ def run_backtest(
     last_close: Dict[str, float] = {}
     pending_targets: Optional[Tuple[Dict[str, float], float]] = None
     last_applied_targets: Optional[Dict[str, float]] = None
+    prev_signal_close: Dict[str, float] = {}
 
     equity_rows: List[EquityRow] = []
     trades: List[TradeRecord] = []
@@ -426,12 +427,21 @@ def run_backtest(
 
         # 3. At close: schedule target weights for next trading day's open (R8: skip on final day)
         if idx < last_idx and date in effective_weights:
-            norm_w = {k: v for k, v in effective_weights[date].items() if v != 0.0}
-            if last_applied_targets is not None and norm_w == last_applied_targets:
-                # R6: repeated identical target -> no trades and no cost the second time
-                continue
-            pending_targets = (dict(effective_weights[date]), equity)
-            last_applied_targets = norm_w
+            raw_w = effective_weights[date]
+            # Only consider tickers that have existed by today when checking R6 idempotence,
+            # so a late listing (BT-14) still triggers a buy once it starts trading.
+            eff_w = {k: v for k, v in raw_w.items() if v != 0.0 and k in last_close}
+            if last_applied_targets is not None and eff_w == last_applied_targets:
+                # R6: skip duplicate identical target when prices have not drifted since last fill
+                drifted = any(
+                    abs(last_close[t] - prev_signal_close.get(t, -1.0)) > 1e-12
+                    for t in eff_w
+                )
+                if not drifted:
+                    continue
+            pending_targets = (dict(raw_w), equity)
+            last_applied_targets = eff_w
+            prev_signal_close = {t: last_close[t] for t in eff_w}
 
     metrics = compute_metrics(equity_rows, starting_cash, total_fees, len(trades))
     return BacktestResult(equity_rows=equity_rows, trades=trades, metrics=metrics)
