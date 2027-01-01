@@ -16,7 +16,7 @@
 
 - [ ] **Lab 1 (`backtester/lab1/`):** Tests A–E + Bug E fix + own 5-day NSE stock check
 - [x] **Lab 2 (`exchange/`):** `worksheet.csv`, `DESIGN.md`, seven reported official fixture checks + `my_test/`
-- [ ] **Data Pipeline (`data/`):** 50+ stocks, splits/bonuses adjusted, 1 worked by hand, 20 rows cross-checked vs Yahoo Finance, sanity checks logged
+- [ ] **Data Pipeline (`data/`):** Full 60-stock certified adjusted dataset (deferred — **limited 57-stock retrospective bonus-adjusted Week 1 scope** approved `2027-01-01`; `AFFLE`/`NAVA`/`VBL` quarantined, `0` accepted CA receipts, `research_readiness = "not_ready"`)
 
 ---
 
@@ -26,3 +26,4 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `0.5` | Abhishek | Saksham | YYYY-MM-DD | `<sha>` | `python -m pytest -q` | Pass | Pending |
 | `1B.1–1B.6` | Saksham | Abhishek | 2026-12-26 | `16e7213` | `python -m pytest -q` + decoupling & docs check | 346 passed | Approved |
+| `1C.7` (limited Week 1 scope) | Saksham / Aryan | Saksham Keshvani | 2027-01-01 | `511b2b6` | 57-stock/63,483-row check; 9 bonuses (`4,400` rescaled rows); `POWERGRID` `9/16`; `HDFCAMC` 1:1; `NAVA` 2:1 split math; `seed=42` 20-row multi-year Yahoo close+volume check | 20/20 closes passed (max `|Δ|=₹0.0008`), 20/20 volumes exact (`Δ=0`); retrospective only — `AFFLE`/`NAVA`/`VBL` quarantined, `0` CA receipts, `0` certified adjusted rows, `CA_2021..2025.csv` unavailable locally, `week1_actions.py:70` open-ended `valid_to` limitation | Approved (limited Week 1 scope only; full certification deferred) |
