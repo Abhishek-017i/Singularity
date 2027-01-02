@@ -67,7 +67,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", required=True, help="Path to output weights CSV")
     args = parser.parse_args(argv)
 
-    prices = pd.read_csv(args.data)
+    prices = pd.read_csv(
+        args.data,
+        dtype={"date": str, "ticker": str},
+        keep_default_na=False,
+    )
     weights = compute_weights(prices)
 
     out_path = Path(args.out)

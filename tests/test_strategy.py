@@ -105,3 +105,56 @@ def test_empty_input_writes_header_only(tmp_path: Path):
     inp.write_text("date,ticker,close\n", encoding="utf-8")
     assert main(["--data", str(inp), "--out", str(out)]) == 0
     assert out.read_text(encoding="utf-8") == "date,ticker,weight\n"
+
+
+def test_cli_preserves_literal_na_and_leading_zero_tickers(tmp_path: Path):
+    """CLI must preserve NA, NULL, N/A, numeric, leading-zero, and mixed tickers."""
+    inp = tmp_path / "literal_tickers.csv"
+    out = tmp_path / "weights.csv"
+    inp.write_text(
+        "date,ticker,close\n"
+        "2025-01-01,NA,100.0\n"
+        "2025-01-01,NULL,101.0\n"
+        "2025-01-01,N/A,102.0\n"
+        "2025-01-01,001,103.0\n"
+        "2025-01-01,1,104.0\n"
+        "2025-01-01,12345,105.0\n"
+        "2025-01-01,A01B,106.0\n"
+        "2025-01-01,,107.0\n"
+        "2025-01-01,MISS_EMPTY,\n"
+        "2025-01-01,MISS_ALPHA,abc\n"
+        "2025-01-01,MISS_INF,inf\n"
+        "2025-01-01,MISS_ZERO,0\n"
+        "2025-01-01,MISS_NEG,-5.0\n",
+        encoding="utf-8",
+    )
+    assert main(["--data", str(inp), "--out", str(out)]) == 0
+
+    lines = out.read_text(encoding="utf-8").splitlines()
+    assert lines[0] == "date,ticker,weight"
+
+    # 7 valid distinct tickers -> floor(1/7, 1e-10) = 0.1428571428 each, sorted A-Z
+    expected_tickers = ["001", "1", "12345", "A01B", "N/A", "NA", "NULL"]
+    expected_w = "0.1428571428"
+    expected_lines = ["date,ticker,weight"] + [
+        f"2025-01-01,{t},{expected_w}" for t in expected_tickers
+    ]
+    assert lines == expected_lines
+
+
+def test_cli_preserves_numeric_only_leading_zero_tickers(tmp_path: Path):
+    """All-numeric ticker columns must not lose leading zeros."""
+    inp = tmp_path / "numeric_tickers.csv"
+    out = tmp_path / "weights.csv"
+    inp.write_text(
+        "date,ticker,close\n"
+        "2025-01-01,001,100.0\n"
+        "2025-01-01,002,100.0\n",
+        encoding="utf-8",
+    )
+    assert main(["--data", str(inp), "--out", str(out)]) == 0
+    assert out.read_text(encoding="utf-8").splitlines() == [
+        "date,ticker,weight",
+        "2025-01-01,001,0.2",
+        "2025-01-01,002,0.2",
+    ]
