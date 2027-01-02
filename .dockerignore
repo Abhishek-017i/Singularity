@@ -1,0 +1,36 @@
+# Git metadata
+.git
+.gitignore
+
+# Virtual environments
+.venv
+venv
+env
+
+# Research datasets & restricted mentor folders
+research/data/raw
+research/data/processed
+research/labs
+data/raw
+Content
+Zcontent
+
+# Python & test caches
+__pycache__
+*.py[cod]
+.pytest_cache
+.hypothesis
+.coverage
+.coverage.*
+
+# Secrets & local env files
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+build
+dist
+*.egg-info
+*.sqlite
+*.db
