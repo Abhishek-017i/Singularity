@@ -1,0 +1,11 @@
+event,input,fill_or_action,bids_after,asks_after,total_shares_traded_so_far
+1,L A S 102 4,Rest A,EMPTY,A:4@102,0
+2,L B S 101 3,Rest B,EMPTY,B:3@101; A:4@102,0
+3,L C S 101 5,Rest C,EMPTY,B:3@101; C:5@101; A:4@102,0
+4,L D B 99 6,Rest D,D:6@99,B:3@101; C:5@101; A:4@102,0
+5,L E B 102 6,E buys 3 from B at 101; E buys 3 from C at 101,D:6@99,C:2@101; A:4@102,6
+6,X C,Cancel remaining 2 shares of C,D:6@99,A:4@102,6
+7,M F B 0 6,F buys 4 from A at 102; remaining 2 expire,D:6@99,EMPTY,10
+8,L G B 99 2,Rest G,D:6@99; G:2@99,EMPTY,10
+9,L H S 98 7,H sells 6 to D at 99; H sells 1 to G at 99,G:1@99,EMPTY,17
+10,X D,Reject cancellation because D is already filled,G:1@99,EMPTY,17
