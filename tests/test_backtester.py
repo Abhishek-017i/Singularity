@@ -620,3 +620,75 @@ def test_w2guide01_target_weight_and_exact_base_replay(tmp_path: Path):
     assert abs(result.equity_rows[-1].holdings_value) < 1e-9
     assert abs(result.equity_rows[-1].cash - result.equity_rows[-1].equity) < 1e-9
     assert result.equity_rows[-1].fees == 0.0
+
+
+def test_halted_liquidation_retries_on_resume(tmp_path: Path):
+    """Regression for PR #15 review finding #1: halted sell must not be marked as applied."""
+    dates = _make_dates("2025-01-01", 4)
+    # AAA trades days 0, 1, 3 (halted on day 2)
+    aaa_rows = _price_rows(
+        [dates[0], dates[1], dates[3]],
+        "AAA",
+        [100.0, 100.0, 120.0],
+        [100.0, 100.0, 120.0],
+    )
+    # Keep calendar continuous via BBB
+    bbb_rows = _price_rows(dates, "BBB", [100.0] * 4, [100.0] * 4)
+
+    prices = _write_csv(
+        tmp_path / "prices.csv",
+        ["date", "ticker", "open", "high", "low", "close", "volume"],
+        aaa_rows + bbb_rows,
+    )
+    weights = _write_csv(
+        tmp_path / "weights.csv",
+        ["date", "ticker", "target_weight"],
+        [
+            [dates[0], "AAA", 0.5],
+            [dates[1], "AAA", 0.0],
+            [dates[2], "AAA", 0.0],  # repeated while halted; must execute on resume (day 3)
+        ],
+    )
+    result = run_backtest(prices, weights, starting_cash=1000.0, cost=0.0)
+
+    assert len(result.trades) == 2
+    assert (result.trades[0].date, result.trades[0].ticker, result.trades[0].shares) == (dates[1], "AAA", 5.0)
+    assert (result.trades[1].date, result.trades[1].ticker, result.trades[1].shares) == (dates[3], "AAA", -5.0)
+    assert abs(result.equity_rows[-1].holdings_value) < 1e-9
+    assert abs(result.equity_rows[-1].equity - 1100.0) < 1e-9
+
+
+def test_halted_partial_liquidation_retries_mixed_portfolio(tmp_path: Path):
+    """Regression: partial exit skipped during halt must execute when trading resumes."""
+    dates = _make_dates("2025-01-01", 5)
+    aaa_rows = _price_rows(
+        [dates[0], dates[1], dates[3], dates[4]],
+        "AAA",
+        [100.0, 100.0, 100.0, 100.0],
+        [100.0, 100.0, 100.0, 100.0],
+    )
+    bbb_rows = _price_rows(dates, "BBB", [100.0] * 5, [100.0] * 5)
+
+    prices = _write_csv(
+        tmp_path / "prices.csv",
+        ["date", "ticker", "open", "high", "low", "close", "volume"],
+        aaa_rows + bbb_rows,
+    )
+    weights = _write_csv(
+        tmp_path / "weights.csv",
+        ["date", "ticker", "target_weight"],
+        [
+            [dates[0], "AAA", 0.5],
+            [dates[0], "BBB", 0.5],
+            [dates[1], "AAA", 0.2],
+            [dates[1], "BBB", 0.5],
+            [dates[2], "AAA", 0.2],
+            [dates[2], "BBB", 0.5],
+        ],
+    )
+    result = run_backtest(prices, weights, starting_cash=1000.0, cost=0.0)
+
+    aaa_sells = [t for t in result.trades if t.ticker == "AAA" and t.shares < 0]
+    assert len(aaa_sells) == 1
+    assert aaa_sells[0].date == dates[3]
+    assert abs(aaa_sells[0].shares - (-3.0)) < 1e-9

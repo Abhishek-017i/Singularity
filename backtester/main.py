@@ -47,7 +47,7 @@ class EquityRow:
 class TradeRecord:
     date: str
     ticker: str
-    shares: int
+    shares: float
     price: float
     notional: float
     fee: float
@@ -171,49 +171,6 @@ def load_weights(weights_path: Path) -> Dict[str, Dict[str, float]]:
     return weights_by_date
 
 
-def _compute_pending_orders(
-    target_weights: Dict[str, float],
-    positions: Dict[str, int],
-    last_close: Dict[str, float],
-    equity: float,
-    cost: float,
-) -> Dict[str, int]:
-    """Compute share deltas from target weights using strictly past/current closes."""
-    orders: Dict[str, int] = {}
-    universe = sorted(set(positions.keys()) | set(target_weights.keys()))
-
-    for ticker in universe:
-        w = target_weights.get(ticker, 0.0)
-        curr_qty = positions.get(ticker, 0)
-
-        # R2: dropped ticker (or explicit 0 weight) must be sold
-        if w == 0.0:
-            if curr_qty > 0:
-                orders[ticker] = -curr_qty
-            continue
-
-        # Late listing: cannot buy/size before the stock has ever traded
-        if ticker not in last_close:
-            continue
-
-        ref_price = last_close[ticker]
-        if ref_price <= 0.0 or not math.isfinite(ref_price):
-            continue
-
-        target_value = equity * w
-        # Match W2Guide01 reference/replay.py: size at signal close without fee division;
-        # cash affordability (including fee) is enforced at next day's open fill.
-        target_qty = math.floor(target_value / ref_price + 1e-10)
-        if target_qty < 0:
-            target_qty = 0
-
-        delta = target_qty - curr_qty
-        if delta != 0:
-            orders[ticker] = delta
-
-    return orders
-
-
 def compute_metrics(
     equity_rows: List[EquityRow],
     starting_cash: float,
@@ -297,7 +254,7 @@ def run_backtest(
     cash = float(starting_cash)
     positions: Dict[str, float] = {}
     last_close: Dict[str, float] = {}
-    pending_targets: Optional[Tuple[Dict[str, float], float]] = None
+    pending_targets: Optional[Tuple[Dict[str, float], Dict[str, float], Dict[str, float]]] = None
     last_applied_targets: Optional[Dict[str, float]] = None
     prev_signal_close: Dict[str, float] = {}
 
@@ -314,10 +271,10 @@ def run_backtest(
         day_notional = 0.0
 
         # 1. At open: execute pending target weights using exact fractional shares (no look-ahead).
-        #    target_value = signal_equity * target_weight; delta_value = target_value - shares * open[t].
+        #    target_value = open_equity * target_weight; delta_value = target_value - shares * open[t].
         #    Sells execute first, then buys; tickers in deterministic A-Z order.
         if pending_targets is not None:
-            target_w, _signal_equity = pending_targets
+            target_w, eff_w, signal_closes = pending_targets
             # Portfolio value at execution open (uses last_close if a held ticker is halted)
             open_equity = cash
             for t_held, q_held in positions.items():
@@ -328,15 +285,18 @@ def run_backtest(
             universe = sorted(set(positions.keys()) | set(target_w.keys()))
             sells: List[Tuple[str, float, float]] = []
             buys: List[Tuple[str, float, float]] = []
+            skipped_any = False
 
             for ticker in universe:
-                price_pair = day_prices.get(ticker)
-                if price_pair is None:
-                    # R7: missing/halted ticker on open -> skip trade
-                    continue
-                open_p = price_pair[0]
                 w = target_w.get(ticker, 0.0)
                 held = positions.get(ticker, 0.0)
+                price_pair = day_prices.get(ticker)
+                if price_pair is None:
+                    # R7: missing/halted ticker on open -> skip trade and do NOT mark target applied
+                    if w > 0.0 or held > 0.0:
+                        skipped_any = True
+                    continue
+                open_p = price_pair[0]
                 if w == 0.0:
                     if held <= 0.0:
                         continue
@@ -344,6 +304,7 @@ def run_backtest(
                 else:
                     # Late listing: only trade tickers that already had a price by signal date
                     if ticker not in last_close:
+                        skipped_any = True
                         continue
                     target_value = open_equity * w
                     delta_value = target_value - held * open_p
@@ -385,6 +346,14 @@ def run_backtest(
                 day_fees += fee
                 day_notional += notional
                 trades.append(TradeRecord(date, ticker, qty, open_p, notional, fee))
+
+            # Only record target as applied when every intended order actually had a tradable open.
+            if skipped_any:
+                last_applied_targets = None
+                prev_signal_close = {}
+            else:
+                last_applied_targets = eff_w
+                prev_signal_close = signal_closes
 
             pending_targets = None
 
@@ -439,9 +408,7 @@ def run_backtest(
                 )
                 if not drifted:
                     continue
-            pending_targets = (dict(raw_w), equity)
-            last_applied_targets = eff_w
-            prev_signal_close = {t: last_close[t] for t in eff_w}
+            pending_targets = (dict(raw_w), eff_w, {t: last_close[t] for t in eff_w})
 
     metrics = compute_metrics(equity_rows, starting_cash, total_fees, len(trades))
     return BacktestResult(equity_rows=equity_rows, trades=trades, metrics=metrics)
