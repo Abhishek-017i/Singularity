@@ -1,378 +1,145 @@
-"""TCP/JSON Limit Order Book & Matching Engine server (Contract 2).
+"""Production Contract 2 v1.0 multi-client TCP/JSON Exchange Server.
+
+Authoritative specification: Singularity Contract 2 Spec v1.0.
 
 CLI contract (from horizon.yaml):
-    python exchange/main.py --port {port} [--host 0.0.0.0] [--tick 0.01]
+    python exchange/main.py --port PORT [--host 0.0.0.0]
 
-Speaks line-delimited JSON (UTF-8, max 4096 bytes including newline) over TCP.
-All matching runs under a single engine lock for strict price-time priority
-and deterministic concurrency safety.
+Architecture:
+- Reuses ``exchange.contract2_protocol.LineFramer`` and
+  ``exchange.contract2_adapter.Contract2Adapter`` (wrapping the unmodified
+  Week 1 ``exchange.order_book.OrderBook``).
+- Single serialized ``_state_lock`` guards ONLY fast in-memory state
+  transitions and non-blocking enqueueing into bounded per-client outbound
+  queues. Blocking socket I/O NEVER runs under ``_state_lock``.
+- Each client has a dedicated reader thread and writer thread. Slow or
+  non-reading clients that saturate their bounded outbound queue are safely
+  disconnected without stalling the matching engine or healthy clients.
+- Disconnecting a client leaves its resting orders active until ``reset``.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
-import socket
-import threading
 from collections import deque
-from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
-from typing import Any, Deque, Dict, List, Optional, Tuple
+from pathlib import Path
+import socket
+import sys
+import threading
+
+# Support direct script execution: `python exchange/main.py --port PORT`
+if __package__ in (None, ""):
+    _ROOT = str(Path(__file__).resolve().parents[1])
+    if _ROOT not in sys.path:
+        sys.path.insert(0, _ROOT)
+
+from exchange.contract2_adapter import Contract2Adapter, OutboundEvent
+from exchange.contract2_protocol import LineFramer, MAX_LINE_BYTES, encode_message
 
 
-MAX_LINE_BYTES = 4096
-MAX_CLIENT_ID_LEN = 32
-TOP_LEVELS = 5
-DEFAULT_TICK = Decimal("0.01")
+DEFAULT_HOST = "0.0.0.0"
+DEFAULT_MAX_QUEUE_MESSAGES = 1024
+DEFAULT_MAX_QUEUE_BYTES = 1024 * 1024  # 1 MiB per client
+DEFAULT_WRITE_TIMEOUT = 1.0  # seconds (stays well inside 2s reply deadline)
+DEFAULT_READ_CHUNK = 4096
 
 
-@dataclass
-class EngineOrder:
-    order_id: str
-    client_id: str
-    conn_id: int
-    side: str  # "buy" or "sell"
-    order_type: str  # "limit" or "market"
-    price_ticks: int  # 0 for market orders
-    remaining: int
-    status: str  # "RESTING", "FILLED", "CANCELLED", "EXPIRED"
-    seq: int
+class BoundedOutboundQueue:
+    """Thread-safe, non-blocking-enqueue outbound byte-frame queue per client."""
+
+    def __init__(self, max_messages: int, max_bytes: int) -> None:
+        self._max_messages = max_messages
+        self._max_bytes = max_bytes
+        self._cond = threading.Condition()
+        self._items: deque[bytes] = deque()
+        self._bytes = 0
+        self._closed = False
+        self.high_water_messages = 0
+        self.high_water_bytes = 0
+
+    def try_enqueue(self, data: bytes) -> bool:
+        """Enqueue without blocking. Returns False if closed or capacity exceeded."""
+        size = len(data)
+        with self._cond:
+            if self._closed:
+                return False
+            if len(self._items) >= self._max_messages or self._bytes + size > self._max_bytes:
+                return False
+            self._items.append(data)
+            self._bytes += size
+            if len(self._items) > self.high_water_messages:
+                self.high_water_messages = len(self._items)
+            if self._bytes > self.high_water_bytes:
+                self.high_water_bytes = self._bytes
+            self._cond.notify()
+            return True
+
+    def pop_blocking(self) -> bytes | None:
+        """Pop the next frame, or return None once closed and drained."""
+        with self._cond:
+            while not self._items and not self._closed:
+                self._cond.wait()
+            if not self._items:
+                return None
+            data = self._items.popleft()
+            self._bytes -= len(data)
+            return data
+
+    def close(self) -> None:
+        with self._cond:
+            self._closed = True
+            self._items.clear()
+            self._bytes = 0
+            self._cond.notify_all()
 
 
-class MatchingEngine:
-    """Thread-safe single-security LOB with integer-tick exact arithmetic."""
-
-    def __init__(self, tick: Decimal = DEFAULT_TICK) -> None:
-        self._lock = threading.RLock()
-        self._tick: Decimal = tick
-        self._bids: Dict[int, Deque[EngineOrder]] = {}
-        self._asks: Dict[int, Deque[EngineOrder]] = {}
-        self._orders_by_key: Dict[Tuple[int, str], EngineOrder] = {}
-        self._orders_by_id: Dict[str, List[EngineOrder]] = {}
-        self._seen_ids_by_conn: Dict[int, set[str]] = {}
-        self._seq: int = 1
-        self._last_trade: Optional[float] = None
-        self._conn_clients: Dict[int, str] = {}
-
-    def _to_float_price(self, price_ticks: int) -> float:
-        return float(self._tick * price_ticks)
-
-    def _parse_tick_price(self, raw: Any) -> Tuple[Optional[int], Optional[str]]:
-        if raw is None or isinstance(raw, bool):
-            return None, "bad_price"
-        try:
-            dec = Decimal(str(raw))
-        except (InvalidOperation, ValueError):
-            return None, "bad_price"
-        if not dec.is_finite() or dec <= 0:
-            return None, "bad_price"
-        quotient = dec / self._tick
-        if quotient != quotient.to_integral_value():
-            return None, "off_tick"
-        return int(quotient), None
-
-    def _parse_qty(self, raw: Any) -> Optional[int]:
-        if raw is None or isinstance(raw, bool):
-            return None
-        if isinstance(raw, int):
-            return raw if raw > 0 else None
-        if isinstance(raw, float) and raw.is_integer():
-            val = int(raw)
-            return val if val > 0 else None
-        return None
-
-    def _normalize_side(self, raw: Any) -> Optional[str]:
-        if not isinstance(raw, str):
-            return None
-        s = raw.strip().lower()
-        if s in ("buy", "b"):
-            return "buy"
-        if s in ("sell", "s"):
-            return "sell"
-        return None
-
-    def _normalize_order_type(self, raw: Any) -> Optional[str]:
-        if raw is None:
-            return "limit"
-        if not isinstance(raw, str):
-            return None
-        t = raw.strip().lower()
-        if t in ("limit", "l"):
-            return "limit"
-        if t in ("market", "m"):
-            return "market"
-        return None
-
-    def book_update(self) -> Dict[str, Any]:
-        """Snapshot top 5 summed price levels per side."""
-        with self._lock:
-            bid_prices = sorted(self._bids.keys(), reverse=True)[:TOP_LEVELS]
-            ask_prices = sorted(self._asks.keys())[:TOP_LEVELS]
-            bids = [
-                [self._to_float_price(p), sum(o.remaining for o in self._bids[p])]
-                for p in bid_prices
-                if self._bids[p]
-            ]
-            asks = [
-                [self._to_float_price(p), sum(o.remaining for o in self._asks[p])]
-                for p in ask_prices
-                if self._asks[p]
-            ]
-            return {
-                "type": "book_update",
-                "bids": bids,
-                "asks": asks,
-                "last_trade": self._last_trade,
-            }
-
-    def process_message(self, conn_id: int, msg: Any) -> List[Dict[str, Any]]:
-        """Process one decoded JSON message and return ordered response messages."""
-        with self._lock:
-            if not isinstance(msg, dict):
-                return [{"type": "error", "reason": "bad_message"}, self.book_update()]
-
-            msg_type = msg.get("type")
-            if not isinstance(msg_type, str):
-                return [{"type": "error", "reason": "bad_message"}, self.book_update()]
-
-            kind = msg_type.strip().lower()
-            if kind == "new_order":
-                return self._handle_new_order(conn_id, msg)
-            if kind == "cancel":
-                return self._handle_cancel(conn_id, msg)
-            if kind == "reset":
-                return self._handle_reset(msg)
-            return [{"type": "error", "reason": "unknown_type"}, self.book_update()]
-
-    def _reject(self, order_id: Any, reason: str) -> List[Dict[str, Any]]:
-        return [
-            {"type": "reject", "order_id": order_id, "reason": reason},
-            self.book_update(),
-        ]
-
-    def _handle_new_order(self, conn_id: int, msg: Dict[str, Any]) -> List[Dict[str, Any]]:
-        raw_oid = msg.get("order_id", msg.get("id"))
-        if not isinstance(raw_oid, str) or not raw_oid or any(c.isspace() for c in raw_oid):
-            return self._reject(raw_oid, "bad_id")
-        order_id = raw_oid
-
-        seen = self._seen_ids_by_conn.setdefault(conn_id, set())
-        if order_id in seen:
-            return self._reject(order_id, "duplicate_id")
-        # ME-26: reserve valid order_id even if the order is subsequently rejected
-        seen.add(order_id)
-
-        raw_cid = msg.get("client_id", msg.get("client"))
-        if raw_cid is None:
-            raw_cid = self._conn_clients.get(conn_id, f"conn-{conn_id}")
-        if not isinstance(raw_cid, str) or not raw_cid or len(raw_cid) > MAX_CLIENT_ID_LEN:
-            return self._reject(order_id, "bad_client")
-        client_id = raw_cid
-        self._conn_clients[conn_id] = client_id
-
-        side = self._normalize_side(msg.get("side"))
-        if side is None:
-            return self._reject(order_id, "bad_side")
-
-        order_type = self._normalize_order_type(msg.get("order_type", msg.get("ord_type")))
-        if order_type is None:
-            return self._reject(order_id, "bad_type")
-
-        qty = self._parse_qty(msg.get("qty", msg.get("quantity")))
-        if qty is None:
-            return self._reject(order_id, "bad_qty")
-
-        price_ticks = 0
-        if order_type == "limit":
-            parsed_price, err = self._parse_tick_price(msg.get("price"))
-            if err is not None or parsed_price is None:
-                return self._reject(order_id, err or "bad_price")
-            price_ticks = parsed_price
-
-        order = EngineOrder(
-            order_id=order_id,
-            client_id=client_id,
-            conn_id=conn_id,
-            side=side,
-            order_type=order_type,
-            price_ticks=price_ticks,
-            remaining=qty,
-            status="PENDING",
-            seq=self._seq,
-        )
-        self._seq += 1
-        self._orders_by_key[(conn_id, order_id)] = order
-        self._orders_by_id.setdefault(order_id, []).append(order)
-
-        replies: List[Dict[str, Any]] = [
-            {
-                "type": "ack",
-                "order_id": order_id,
-                "client_id": client_id,
-                "status": "accepted",
-            }
-        ]
-
-        # Match against opposite side (price-time priority, fill at resting price)
-        opposite = self._asks if side == "buy" else self._bids
-        while order.remaining > 0 and opposite:
-            best_price = min(opposite.keys()) if side == "buy" else max(opposite.keys())
-            if order_type == "limit":
-                if side == "buy" and best_price > order.price_ticks:
-                    break
-                if side == "sell" and best_price < order.price_ticks:
-                    break
-
-            queue = opposite[best_price]
-            while queue and order.remaining > 0:
-                resting = queue[0]
-                fill_qty = min(order.remaining, resting.remaining)
-                fill_price = self._to_float_price(resting.price_ticks)
-                order.remaining -= fill_qty
-                resting.remaining -= fill_qty
-                self._last_trade = fill_price
-
-                if resting.remaining == 0:
-                    queue.popleft()
-                    resting.status = "FILLED"
-
-                replies.append(
-                    {
-                        "type": "fill",
-                        "incoming_id": order.order_id,
-                        "resting_id": resting.order_id,
-                        "price": fill_price,
-                        "qty": fill_qty,
-                        "quantity": fill_qty,
-                        "maker_client_id": resting.client_id,
-                        "taker_client_id": order.client_id,
-                    }
-                )
-
-            if not queue:
-                del opposite[best_price]
-
-        if order.remaining == 0:
-            order.status = "FILLED"
-        elif order_type == "market":
-            unfilled = order.remaining
-            order.remaining = 0
-            order.status = "EXPIRED"
-            replies.append(
-                {
-                    "type": "cancel",
-                    "order_id": order.order_id,
-                    "qty": unfilled,
-                    "cancelled_qty": unfilled,
-                    "remaining": 0,
-                    "reason": "market_unfilled",
-                }
-            )
-        else:
-            levels = self._bids if side == "buy" else self._asks
-            levels.setdefault(order.price_ticks, deque()).append(order)
-            order.status = "RESTING"
-
-        replies.append(self.book_update())
-        return replies
-
-    def _handle_cancel(self, conn_id: int, msg: Dict[str, Any]) -> List[Dict[str, Any]]:
-        raw_oid = msg.get("order_id", msg.get("id"))
-        if not isinstance(raw_oid, str) or not raw_oid:
-            return self._reject(raw_oid, "unknown_order")
-
-        # Look up on this connection first; fall back to global by order_id for cross-conn ownership checks
-        order = self._orders_by_key.get((conn_id, raw_oid))
-        if order is None:
-            candidates = self._orders_by_id.get(raw_oid)
-            if not candidates:
-                return self._reject(raw_oid, "unknown_order")
-            order = candidates[-1]
-
-        req_cid = msg.get("client_id", msg.get("client"))
-        if req_cid is None:
-            req_cid = self._conn_clients.get(conn_id)
-        if req_cid is not None and req_cid != order.client_id:
-            return self._reject(raw_oid, "not_owner")
-        if req_cid is None and order.conn_id != conn_id:
-            return self._reject(raw_oid, "not_owner")
-
-        if order.status == "FILLED":
-            return self._reject(raw_oid, "already_filled")
-        if order.status == "CANCELLED":
-            return self._reject(raw_oid, "already_cancelled")
-        if order.status != "RESTING":
-            return self._reject(raw_oid, "already_cancelled")
-
-        levels = self._bids if order.side == "buy" else self._asks
-        queue = levels.get(order.price_ticks)
-        if queue is not None:
-            try:
-                queue.remove(order)
-            except ValueError:
-                pass
-            if not queue:
-                del levels[order.price_ticks]
-
-        cancelled = order.remaining
-        order.remaining = 0
-        order.status = "CANCELLED"
-        return [
-            {
-                "type": "cancel",
-                "order_id": order.order_id,
-                "qty": cancelled,
-                "cancelled_qty": cancelled,
-                "remaining": 0,
-            },
-            self.book_update(),
-        ]
-
-    def _handle_reset(self, msg: Dict[str, Any]) -> List[Dict[str, Any]]:
-        raw_tick = msg.get("tick", msg.get("tick_size"))
-        if raw_tick is not None:
-            if isinstance(raw_tick, bool):
-                return [{"type": "error", "reason": "bad_tick"}, self.book_update()]
-            try:
-                new_tick = Decimal(str(raw_tick))
-            except (InvalidOperation, ValueError):
-                return [{"type": "error", "reason": "bad_tick"}, self.book_update()]
-            if not new_tick.is_finite() or new_tick <= 0:
-                return [{"type": "error", "reason": "bad_tick"}, self.book_update()]
-            self._tick = new_tick
-
-        self._bids.clear()
-        self._asks.clear()
-        self._orders_by_key.clear()
-        self._orders_by_id.clear()
-        self._seen_ids_by_conn.clear()
-        self._last_trade = None
-        self._seq = 1
-        return [
-            {"type": "ack", "status": "reset", "tick": float(self._tick)},
-            self.book_update(),
-        ]
+class _ClientState:
+    def __init__(self, conn_id: int, sock: socket.socket, max_messages: int, max_bytes: int) -> None:
+        self.conn_id = conn_id
+        self.sock = sock
+        self.queue = BoundedOutboundQueue(max_messages=max_messages, max_bytes=max_bytes)
+        self.closed = False
+        self.writer_thread: threading.Thread | None = None
+        self.reader_thread: threading.Thread | None = None
 
 
-class ExchangeServer:
-    """Multi-client line-delimited JSON TCP server wrapping MatchingEngine."""
+class Contract2Server:
+    """Multi-client line-delimited JSON TCP server for Contract 2 v1.0."""
 
-    def __init__(self, host: str = "0.0.0.0", port: int = 9000, tick: Decimal = DEFAULT_TICK) -> None:
+    def __init__(
+        self,
+        host: str = DEFAULT_HOST,
+        port: int = 0,
+        *,
+        tick: int = 1,
+        max_queue_messages: int = DEFAULT_MAX_QUEUE_MESSAGES,
+        max_queue_bytes: int = DEFAULT_MAX_QUEUE_BYTES,
+        write_timeout: float = DEFAULT_WRITE_TIMEOUT,
+    ) -> None:
         self.host = host
         self.port = port
-        self.engine = MatchingEngine(tick=tick)
-        self._sock: Optional[socket.socket] = None
+        self._max_queue_messages = max_queue_messages
+        self._max_queue_bytes = max_queue_bytes
+        self._write_timeout = write_timeout
+        self._adapter = Contract2Adapter(tick=tick)
+        self._state_lock = threading.Lock()
+        self._clients: dict[int, _ClientState] = {}
+        self._sock: socket.socket | None = None
         self._stop_event = threading.Event()
-        self._next_conn_id = 1
-        self._conn_lock = threading.Lock()
         self.bound_port: int = port
+        self.unexpected_disconnects = 0
+
+    @property
+    def active_client_count(self) -> int:
+        with self._state_lock:
+            return len(self._clients)
 
     def start(self) -> int:
         srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         srv.bind((self.host, self.port))
         srv.listen(64)
-        srv.settimeout(0.5)
+        srv.settimeout(0.25)
         self._sock = srv
         self.bound_port = srv.getsockname()[1]
         return self.bound_port
@@ -388,79 +155,150 @@ class ExchangeServer:
                 continue
             except OSError:
                 break
-            with self._conn_lock:
-                cid = self._next_conn_id
-                self._next_conn_id += 1
-            t = threading.Thread(target=self._handle_client, args=(cid, conn), daemon=True)
-            t.start()
+            conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            conn.settimeout(self._write_timeout)
+            with self._state_lock:
+                if self._stop_event.is_set():
+                    conn.close()
+                    break
+                conn_id = self._adapter.register_connection()
+                client = _ClientState(conn_id, conn, self._max_queue_messages, self._max_queue_bytes)
+                self._clients[conn_id] = client
+            wt = threading.Thread(target=self._writer_loop, args=(client,), name=f"c2-w-{conn_id}", daemon=True)
+            rt = threading.Thread(target=self._reader_loop, args=(client,), name=f"c2-r-{conn_id}", daemon=True)
+            client.writer_thread = wt
+            client.reader_thread = rt
+            wt.start()
+            rt.start()
 
     def stop(self) -> None:
         self._stop_event.set()
-        if self._sock is not None:
+        sock = self._sock
+        self._sock = None
+        if sock is not None:
             try:
-                self._sock.close()
+                sock.close()
             except OSError:
                 pass
-            self._sock = None
+        with self._state_lock:
+            clients = list(self._clients.values())
+            self._clients.clear()
+            for c in clients:
+                c.closed = True
+                self._adapter.disconnect_connection(c.conn_id)
+                c.queue.close()
+                try:
+                    c.sock.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass
+                try:
+                    c.sock.close()
+                except OSError:
+                    pass
+        for c in clients:
+            if c.reader_thread is not None:
+                c.reader_thread.join(timeout=2.0)
+            if c.writer_thread is not None:
+                c.writer_thread.join(timeout=2.0)
+
+    def _drop_client_locked(self, conn_id: int, *, unexpected: bool = False) -> _ClientState | None:
+        client = self._clients.pop(conn_id, None)
+        if client is None:
+            return None
+        client.closed = True
+        self._adapter.disconnect_connection(conn_id)
+        client.queue.close()
+        if unexpected:
+            self.unexpected_disconnects += 1
+        return client
 
     @staticmethod
-    def _send_lines(conn: socket.socket, messages: List[Dict[str, Any]]) -> None:
-        payload = "".join(json.dumps(m, separators=(",", ":")) + "\n" for m in messages).encode("utf-8")
-        conn.sendall(payload)
+    def _close_socket_safe(sock: socket.socket) -> None:
+        try:
+            sock.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+        try:
+            sock.close()
+        except OSError:
+            pass
 
-    def _handle_client(self, conn_id: int, conn: socket.socket) -> None:
-        buf = bytearray()
-        with conn:
-            while not self._stop_event.is_set():
+    def _dispatch_events_locked(self, events: tuple[OutboundEvent, ...]) -> list[_ClientState]:
+        """Non-blockingly enqueue all events in exact order while holding _state_lock."""
+        to_close: list[_ClientState] = []
+        for ev in events:
+            encoded = encode_message(ev.payload)
+            if ev.target_conn is None:
+                for cid in list(self._clients.keys()):
+                    cl = self._clients.get(cid)
+                    if cl is not None and not cl.queue.try_enqueue(encoded):
+                        dropped = self._drop_client_locked(cid, unexpected=True)
+                        if dropped is not None:
+                            to_close.append(dropped)
+            else:
+                cl = self._clients.get(ev.target_conn)
+                if cl is not None and not cl.queue.try_enqueue(encoded):
+                    dropped = self._drop_client_locked(ev.target_conn, unexpected=True)
+                    if dropped is not None:
+                        to_close.append(dropped)
+        return to_close
+
+    def _reader_loop(self, client: _ClientState) -> None:
+        framer = LineFramer(max_line_bytes=MAX_LINE_BYTES)
+        try:
+            while not self._stop_event.is_set() and not client.closed:
                 try:
-                    chunk = conn.recv(4096)
+                    chunk = client.sock.recv(DEFAULT_READ_CHUNK)
+                except socket.timeout:
+                    continue
                 except OSError:
                     break
                 if not chunk:
-                    # ME-30: closed connection leaves resting orders untouched in the book
                     break
-                buf.extend(chunk)
-                while True:
-                    nl = buf.find(b"\n")
-                    if nl == -1:
-                        if len(buf) > MAX_LINE_BYTES:
-                            buf.clear()
-                            try:
-                                self._send_lines(
-                                    conn,
-                                    [{"type": "error", "reason": "line_too_long"}, self.engine.book_update()],
-                                )
-                            except OSError:
-                                return
-                        break
-                    raw_line = bytes(buf[: nl + 1])
-                    del buf[: nl + 1]
-                    if len(raw_line) > MAX_LINE_BYTES:
-                        replies = [{"type": "error", "reason": "line_too_long"}, self.engine.book_update()]
-                    else:
-                        text = raw_line.decode("utf-8", errors="replace").strip()
-                        if not text:
-                            continue
-                        try:
-                            msg = json.loads(text)
-                        except json.JSONDecodeError:
-                            replies = [{"type": "error", "reason": "bad_json"}, self.engine.book_update()]
-                        else:
-                            replies = self.engine.process_message(conn_id, msg)
-                    try:
-                        self._send_lines(conn, replies)
-                    except OSError:
-                        return
+                frames = framer.feed(chunk)
+                for frame in frames:
+                    with self._state_lock:
+                        if client.closed or client.conn_id not in self._clients:
+                            return
+                        events = self._adapter.handle_frame(client.conn_id, frame)
+                        dropped = self._dispatch_events_locked(events)
+                    # Close saturated/slow clients OUTSIDE _state_lock
+                    for dc in dropped:
+                        self._close_socket_safe(dc.sock)
+        finally:
+            with self._state_lock:
+                dropped_self = self._drop_client_locked(client.conn_id)
+            if dropped_self is not None:
+                self._close_socket_safe(dropped_self.sock)
+
+    def _writer_loop(self, client: _ClientState) -> None:
+        try:
+            while True:
+                data = client.queue.pop_blocking()
+                if data is None:
+                    return
+                try:
+                    client.sock.sendall(data)
+                except OSError:
+                    with self._state_lock:
+                        dropped = self._drop_client_locked(client.conn_id, unexpected=True)
+                    if dropped is not None:
+                        self._close_socket_safe(dropped.sock)
+                    return
+        finally:
+            with self._state_lock:
+                dropped_self = self._drop_client_locked(client.conn_id)
+            if dropped_self is not None:
+                self._close_socket_safe(dropped_self.sock)
 
 
-def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Genesis 2.0 TCP/JSON Exchange Server.")
-    parser.add_argument("--host", default="0.0.0.0", help="Bind host (default: 0.0.0.0)")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Singularity Contract 2 v1.0 TCP/JSON Exchange Server.")
+    parser.add_argument("--host", default=DEFAULT_HOST, help=f"Bind address (default: {DEFAULT_HOST})")
     parser.add_argument("--port", required=True, type=int, help="TCP port to listen on")
-    parser.add_argument("--tick", default="0.01", help="Tick size (default: 0.01)")
     args = parser.parse_args(argv)
 
-    server = ExchangeServer(host=args.host, port=args.port, tick=Decimal(args.tick))
+    server = Contract2Server(host=args.host, port=args.port)
     server.start()
     try:
         server.serve_forever()
